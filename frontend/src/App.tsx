@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import { api } from './api';
+import Journals from './Journals';
 
 type Row = { id: string; code: string; name: string; debit: string; credit: string };
 type Entry = {
@@ -15,12 +16,12 @@ type Entry = {
 type Explanation = { account: string; debitMinusCredit: string; entries: Entry[] };
 
 const today = () =>
-  new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Colombo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date());
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo' }).format(new Date());
+
+// Net balance in cents: positive is a debit, negative is a credit
+const net = (r: Row) =>
+  Math.round(Number(r.debit) * 100) - Math.round(Number(r.credit) * 100);
+const money = (cents: number) => (cents / 100).toFixed(2);
 
 function Login({ onLogin }: { onLogin: (token: string) => void }) {
   const [email, setEmail] = useState('');
@@ -59,6 +60,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
   const [rows, setRows] = useState<Row[]>([]);
   const [detail, setDetail] = useState<Explanation | null>(null);
   const [error, setError] = useState('');
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     if (!asOf) return;
@@ -75,7 +77,7 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
     return () => {
       active = false;
     };
-  }, [asOf, token]);
+  }, [asOf, token, version]);
 
   async function explain(id: string) {
     setError('');
@@ -91,12 +93,17 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
     onLogout();
   }
 
+  const totalDebit = rows.reduce((sum, r) => sum + Math.max(net(r), 0), 0);
+  const totalCredit = rows.reduce((sum, r) => sum + Math.max(-net(r), 0), 0);
+
   return (
     <main>
       <header>
         <h1>TraceERP</h1>
         <button onClick={logout}>Sign out</button>
       </header>
+
+      <Journals token={token} onPosted={() => setVersion((v) => v + 1)} />
 
       <section className="card">
         <h2>Trial balance</h2>
@@ -116,10 +123,14 @@ function Dashboard({ token, onLogout }: { token: string; onLogout: () => void })
                 <td>
                   <button className="link" onClick={() => explain(r.id)}>{r.name}</button>
                 </td>
-                <td>{r.debit}</td>
-                <td>{r.credit}</td>
+                <td>{money(Math.max(net(r), 0))}</td>
+                <td>{money(Math.max(-net(r), 0))}</td>
               </tr>
             ))}
+            <tr>
+              <th></th><th>Total</th>
+              <th>{money(totalDebit)}</th><th>{money(totalCredit)}</th>
+            </tr>
           </tbody>
         </table>
       </section>

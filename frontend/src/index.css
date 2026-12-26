@@ -130,3 +130,6 @@ tbody tr:hover {
   color: #b91c1c;
   margin: 8px 0 0;
 }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+select { font: inherit; padding: 9px 12px; border: 1px solid #cbd2d9; border-radius: 6px; background: white; }
