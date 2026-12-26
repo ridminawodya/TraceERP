@@ -7,10 +7,17 @@ import { AuthGuard } from './auth/auth.guard';
 import { AuthService } from './auth/auth.service';
 import { PermissionGuard } from './auth/permission.guard';
 import { PrismaService } from './prisma/prisma.service';
+import { RolesController } from './roles/roles.controller';
 import { UsersController } from './users/users.controller';
 
 @Module({
-  controllers: [AppController, AuthController, AccountsController, UsersController],
+  controllers: [
+    AppController,
+    AuthController,
+    AccountsController,
+    UsersController,
+    RolesController,
+  ],
   providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })
 export class AppModule {}
