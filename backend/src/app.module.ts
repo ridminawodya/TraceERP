@@ -6,6 +6,7 @@ import { AuthController } from './auth/auth.controller';
 import { AuthGuard } from './auth/auth.guard';
 import { AuthService } from './auth/auth.service';
 import { PermissionGuard } from './auth/permission.guard';
+import { LedgerController } from './ledger/ledger.controller';
 import { PrismaService } from './prisma/prisma.service';
 import { RolesController } from './roles/roles.controller';
 import { UsersController } from './users/users.controller';
@@ -17,6 +18,7 @@ import { UsersController } from './users/users.controller';
     AccountsController,
     UsersController,
     RolesController,
+    LedgerController,
   ],
   providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })
