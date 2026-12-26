@@ -1,0 +1,18 @@
+import * as Prisma from './internal/prismaNamespaceBrowser.js';
+export { Prisma };
+export * as $Enums from './enums.js';
+export * from './enums.js';
+export type account = Prisma.accountModel;
+export type app_user = Prisma.app_userModel;
+export type audit_log = Prisma.audit_logModel;
+export type branch = Prisma.branchModel;
+export type fiscal_period = Prisma.fiscal_periodModel;
+export type journal_entry = Prisma.journal_entryModel;
+export type journal_line = Prisma.journal_lineModel;
+export type permission = Prisma.permissionModel;
+export type role = Prisma.roleModel;
+export type role_permission = Prisma.role_permissionModel;
+export type supplier = Prisma.supplierModel;
+export type tenant = Prisma.tenantModel;
+export type user_role = Prisma.user_roleModel;
+export type user_session = Prisma.user_sessionModel;
