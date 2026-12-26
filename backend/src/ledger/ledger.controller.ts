@@ -205,7 +205,7 @@ export class LedgerController {
     return accounts.map((a) => {
       const sum = totals.find((t) => t.account_id === a.id)?._sum;
       return {
-        code: a.code,
+        id: a.id.toString(), code: a.code,
         name: a.name,
         debit: sum?.debit?.toFixed(2) ?? '0.00',
         credit: sum?.credit?.toFixed(2) ?? '0.00',
