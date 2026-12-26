@@ -1,13 +1,16 @@
 import { Module } from '@nestjs/common';
+import { AccountsController } from './accounts/accounts.controller';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthController } from './auth/auth.controller';
 import { AuthGuard } from './auth/auth.guard';
 import { AuthService } from './auth/auth.service';
+import { PermissionGuard } from './auth/permission.guard';
 import { PrismaService } from './prisma/prisma.service';
+import { UsersController } from './users/users.controller';
 
 @Module({
-  controllers: [AppController, AuthController],
-  providers: [AppService, PrismaService, AuthService, AuthGuard],
+  controllers: [AppController, AuthController, AccountsController, UsersController],
+  providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })
 export class AppModule {}
