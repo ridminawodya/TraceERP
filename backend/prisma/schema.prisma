@@ -33,6 +33,7 @@ model app_user {
   is_active        Boolean            @default(true)
   tenant           tenant             @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   audit_log        audit_log[]
+  invoice_approval invoice_approval[]
   journal_entry    journal_entry[]
   supplier_invoice supplier_invoice[]
   user_role        user_role[]
@@ -163,6 +164,7 @@ model tenant {
   base_currency String          @default("LKR") @db.Char(3)
   account       account[]
   app_user      app_user[]
+  approval_rule approval_rule[]
   audit_log     audit_log[]
   branch        branch[]
   fiscal_period fiscal_period[]
@@ -194,24 +196,49 @@ model user_session {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model supplier_invoice {
-  id                                                             BigInt    @id @default(autoincrement())
+  id                                                             BigInt             @id @default(autoincrement())
   tenant_id                                                      BigInt
   supplier_id                                                    BigInt
   invoice_no                                                     String
-  amount                                                         Decimal   @db.Decimal(18, 2)
+  amount                                                         Decimal            @db.Decimal(18, 2)
   expense_account_id                                             BigInt
   payable_account_id                                             BigInt
-  status                                                         String    @default("submitted")
+  status                                                         String             @default("submitted")
   created_by                                                     BigInt
-  created_at                                                     DateTime  @default(now()) @db.Timestamptz(6)
+  created_at                                                     DateTime           @default(now()) @db.Timestamptz(6)
   approved_by                                                    BigInt?
-  approved_at                                                    DateTime? @db.Timestamptz(6)
+  approved_at                                                    DateTime?          @db.Timestamptz(6)
   paid_by                                                        BigInt?
-  paid_at                                                        DateTime? @db.Timestamptz(6)
-  app_user                                                       app_user  @relation(fields: [tenant_id, created_by], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
-  account_supplier_invoice_tenant_id_expense_account_idToaccount account   @relation("supplier_invoice_tenant_id_expense_account_idToaccount", fields: [tenant_id, expense_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
-  account_supplier_invoice_tenant_id_payable_account_idToaccount account   @relation("supplier_invoice_tenant_id_payable_account_idToaccount", fields: [tenant_id, payable_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
-  supplier                                                       supplier  @relation(fields: [tenant_id, supplier_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  paid_at                                                        DateTime?          @db.Timestamptz(6)
+  required_approvals                                             Int                @default(1)
+  invoice_approval                                               invoice_approval[]
+  app_user                                                       app_user           @relation(fields: [tenant_id, created_by], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  account_supplier_invoice_tenant_id_expense_account_idToaccount account            @relation("supplier_invoice_tenant_id_expense_account_idToaccount", fields: [tenant_id, expense_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  account_supplier_invoice_tenant_id_payable_account_idToaccount account            @relation("supplier_invoice_tenant_id_payable_account_idToaccount", fields: [tenant_id, payable_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  supplier                                                       supplier           @relation(fields: [tenant_id, supplier_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([tenant_id, supplier_id, invoice_no])
+  @@unique([tenant_id, id], map: "supplier_invoice_tenant_id_key")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model approval_rule {
+  id        BigInt  @id @default(autoincrement())
+  tenant_id BigInt
+  above     Decimal @db.Decimal(18, 2)
+  approvers Int
+  tenant    tenant  @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([tenant_id, above])
+}
+
+model invoice_approval {
+  tenant_id        BigInt
+  invoice_id       BigInt
+  user_id          BigInt
+  created_at       DateTime         @default(now()) @db.Timestamptz(6)
+  supplier_invoice supplier_invoice @relation(fields: [tenant_id, invoice_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  app_user         app_user         @relation(fields: [tenant_id, user_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([invoice_id, user_id])
 }

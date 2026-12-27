@@ -131,13 +131,46 @@ tbody tr:hover {
   margin: 8px 0 0;
 }
 
-.row { display: flex; flex-wrap: wrap; gap: 8px; }
-select { font: inherit; padding: 9px 12px; border: 1px solid #cbd2d9; border-radius: 6px; background: white; }
+.row { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+}
 
-.tabs { margin-bottom: 20px; }
-button.inactive { background: white; color: #1d4ed8; }
-button.inactive:hover { background: #f0f4ff; }
+select { 
+  font: inherit; 
+  padding: 9px 12px; 
+  border: 1px solid #cbd2d9; 
+  border-radius: 6px; 
+  background: white; 
+}
 
-.chip { background: #e8efff; border-radius: 999px; padding: 4px 10px; display: inline-flex; gap: 6px; }
-.check { display: block; margin: 8px 0; }
-.check + button { margin-top: 4px; }
+.tabs { 
+  margin-bottom: 20px; 
+}
+
+button.inactive { 
+  background: white; 
+  color: #1d4ed8; 
+}
+
+button.inactive:hover { 
+  background: #f0f4ff; 
+}
+
+.chip { 
+  background: #e8efff; 
+  border-radius: 999px; 
+  padding: 4px 10px; 
+  display: inline-flex; 
+  gap: 6px; 
+}
+
+.check { 
+  display: block; 
+  margin: 8px 0; 
+}
+
+.check + button { 
+  margin-top: 4px; 
+}

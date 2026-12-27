@@ -10,6 +10,7 @@ type Invoice = {
   createdBy: string | null; createdAt: string;
   approvedBy: string | null; approvedAt: string | null;
   paidBy: string | null; paidAt: string | null;
+  required: number; approvals: string[];
 };
 
 const empty = { supplierId: '', invoiceNo: '', amount: '', expenseAccountId: '', payableAccountId: '' };
@@ -126,7 +127,7 @@ export default function Payables({ token, email, permissions }: {
           const mine = i.createdBy === email;
           const steps = [
             ['Entered', i.createdBy, i.createdAt],
-            ['Approved', i.approvedBy, i.approvedAt],
+            ['Approved', i.approvedBy ? i.approvals.join(', ') : null, i.approvedAt],
             ['Paid', i.paidBy, i.paidAt],
           ];
           return (
@@ -139,12 +140,12 @@ export default function Payables({ token, email, permissions }: {
                 {steps.map(([label, person, time]) => (
                   <li key={label} className={person ? 'done' : ''}>
                     <b>{label}</b>
-                    <span>{person ?? 'Waiting'}</span>
+                    <span>{person ?? (label === 'Approved' ? `${i.approvals.length} of ${i.required} approved` : 'Waiting')}</span>
                     <span>{when(time)}</span>
                   </li>
                 ))}
               </ol>
-              {!mine && i.status === 'submitted' && can('invoice.approve') && (
+              {!mine && !i.approvals.includes(email) && i.status === 'submitted' && can('invoice.approve') && (
                 <button disabled={busy}
                   onClick={() => run(() => api(`/payables/invoices/${i.id}/approve`, token, {}), 'Invoice approved and posted')}>
                   Approve

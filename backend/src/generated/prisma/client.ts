@@ -116,3 +116,13 @@ export type user_session = Prisma.user_sessionModel
  * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
  */
 export type supplier_invoice = Prisma.supplier_invoiceModel
+/**
+ * Model approval_rule
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ */
+export type approval_rule = Prisma.approval_ruleModel
+/**
+ * Model invoice_approval
+ * 
+ */
+export type invoice_approval = Prisma.invoice_approvalModel

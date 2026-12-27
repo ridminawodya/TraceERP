@@ -202,6 +202,7 @@ export type tenantWhereInput = {
   base_currency?: Prisma.StringFilter<"tenant"> | string
   account?: Prisma.AccountListRelationFilter
   app_user?: Prisma.App_userListRelationFilter
+  approval_rule?: Prisma.Approval_ruleListRelationFilter
   audit_log?: Prisma.Audit_logListRelationFilter
   branch?: Prisma.BranchListRelationFilter
   fiscal_period?: Prisma.Fiscal_periodListRelationFilter
@@ -215,6 +216,7 @@ export type tenantOrderByWithRelationInput = {
   base_currency?: Prisma.SortOrder
   account?: Prisma.accountOrderByRelationAggregateInput
   app_user?: Prisma.app_userOrderByRelationAggregateInput
+  approval_rule?: Prisma.approval_ruleOrderByRelationAggregateInput
   audit_log?: Prisma.audit_logOrderByRelationAggregateInput
   branch?: Prisma.branchOrderByRelationAggregateInput
   fiscal_period?: Prisma.fiscal_periodOrderByRelationAggregateInput
@@ -231,6 +233,7 @@ export type tenantWhereUniqueInput = Prisma.AtLeast<{
   base_currency?: Prisma.StringFilter<"tenant"> | string
   account?: Prisma.AccountListRelationFilter
   app_user?: Prisma.App_userListRelationFilter
+  approval_rule?: Prisma.Approval_ruleListRelationFilter
   audit_log?: Prisma.Audit_logListRelationFilter
   branch?: Prisma.BranchListRelationFilter
   fiscal_period?: Prisma.Fiscal_periodListRelationFilter
@@ -264,6 +267,7 @@ export type tenantCreateInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
@@ -277,6 +281,7 @@ export type tenantUncheckedCreateInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
@@ -290,6 +295,7 @@ export type tenantUpdateInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
@@ -303,6 +309,7 @@ export type tenantUncheckedUpdateInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
@@ -457,11 +464,26 @@ export type tenantUpdateOneRequiredWithoutSupplierNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.tenantUpdateToOneWithWhereWithoutSupplierInput, Prisma.tenantUpdateWithoutSupplierInput>, Prisma.tenantUncheckedUpdateWithoutSupplierInput>
 }
 
+export type tenantCreateNestedOneWithoutApproval_ruleInput = {
+  create?: Prisma.XOR<Prisma.tenantCreateWithoutApproval_ruleInput, Prisma.tenantUncheckedCreateWithoutApproval_ruleInput>
+  connectOrCreate?: Prisma.tenantCreateOrConnectWithoutApproval_ruleInput
+  connect?: Prisma.tenantWhereUniqueInput
+}
+
+export type tenantUpdateOneRequiredWithoutApproval_ruleNestedInput = {
+  create?: Prisma.XOR<Prisma.tenantCreateWithoutApproval_ruleInput, Prisma.tenantUncheckedCreateWithoutApproval_ruleInput>
+  connectOrCreate?: Prisma.tenantCreateOrConnectWithoutApproval_ruleInput
+  upsert?: Prisma.tenantUpsertWithoutApproval_ruleInput
+  connect?: Prisma.tenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.tenantUpdateToOneWithWhereWithoutApproval_ruleInput, Prisma.tenantUpdateWithoutApproval_ruleInput>, Prisma.tenantUncheckedUpdateWithoutApproval_ruleInput>
+}
+
 export type tenantCreateWithoutAccountInput = {
   id?: bigint | number
   name: string
   base_currency?: string
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
@@ -474,6 +496,7 @@ export type tenantUncheckedCreateWithoutAccountInput = {
   name: string
   base_currency?: string
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
@@ -502,6 +525,7 @@ export type tenantUpdateWithoutAccountInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
@@ -514,6 +538,7 @@ export type tenantUncheckedUpdateWithoutAccountInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
@@ -526,6 +551,7 @@ export type tenantCreateWithoutApp_userInput = {
   name: string
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
@@ -538,6 +564,7 @@ export type tenantUncheckedCreateWithoutApp_userInput = {
   name: string
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
@@ -566,6 +593,7 @@ export type tenantUpdateWithoutApp_userInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
@@ -578,6 +606,7 @@ export type tenantUncheckedUpdateWithoutApp_userInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
@@ -591,6 +620,7 @@ export type tenantCreateWithoutAudit_logInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
   role?: Prisma.roleCreateNestedManyWithoutTenantInput
@@ -603,6 +633,7 @@ export type tenantUncheckedCreateWithoutAudit_logInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
   role?: Prisma.roleUncheckedCreateNestedManyWithoutTenantInput
@@ -631,6 +662,7 @@ export type tenantUpdateWithoutAudit_logInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUpdateManyWithoutTenantNestedInput
@@ -643,6 +675,7 @@ export type tenantUncheckedUpdateWithoutAudit_logInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUncheckedUpdateManyWithoutTenantNestedInput
@@ -655,6 +688,7 @@ export type tenantCreateWithoutBranchInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
   role?: Prisma.roleCreateNestedManyWithoutTenantInput
@@ -667,6 +701,7 @@ export type tenantUncheckedCreateWithoutBranchInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
   role?: Prisma.roleUncheckedCreateNestedManyWithoutTenantInput
@@ -695,6 +730,7 @@ export type tenantUpdateWithoutBranchInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUpdateManyWithoutTenantNestedInput
@@ -707,6 +743,7 @@ export type tenantUncheckedUpdateWithoutBranchInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUncheckedUpdateManyWithoutTenantNestedInput
@@ -719,6 +756,7 @@ export type tenantCreateWithoutFiscal_periodInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   role?: Prisma.roleCreateNestedManyWithoutTenantInput
@@ -731,6 +769,7 @@ export type tenantUncheckedCreateWithoutFiscal_periodInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   role?: Prisma.roleUncheckedCreateNestedManyWithoutTenantInput
@@ -759,6 +798,7 @@ export type tenantUpdateWithoutFiscal_periodInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUpdateManyWithoutTenantNestedInput
@@ -771,6 +811,7 @@ export type tenantUncheckedUpdateWithoutFiscal_periodInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUncheckedUpdateManyWithoutTenantNestedInput
@@ -783,6 +824,7 @@ export type tenantCreateWithoutRoleInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
@@ -795,6 +837,7 @@ export type tenantUncheckedCreateWithoutRoleInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
@@ -823,6 +866,7 @@ export type tenantUpdateWithoutRoleInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
@@ -835,6 +879,7 @@ export type tenantUncheckedUpdateWithoutRoleInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
@@ -847,6 +892,7 @@ export type tenantCreateWithoutSupplierInput = {
   base_currency?: string
   account?: Prisma.accountCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
@@ -859,6 +905,7 @@ export type tenantUncheckedCreateWithoutSupplierInput = {
   base_currency?: string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
   app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  approval_rule?: Prisma.approval_ruleUncheckedCreateNestedManyWithoutTenantInput
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
   branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
   fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
@@ -887,6 +934,7 @@ export type tenantUpdateWithoutSupplierInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
@@ -899,10 +947,79 @@ export type tenantUncheckedUpdateWithoutSupplierInput = {
   base_currency?: Prisma.StringFieldUpdateOperationsInput | string
   account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
   app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  approval_rule?: Prisma.approval_ruleUncheckedUpdateManyWithoutTenantNestedInput
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
   branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
   fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
   role?: Prisma.roleUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type tenantCreateWithoutApproval_ruleInput = {
+  id?: bigint | number
+  name: string
+  base_currency?: string
+  account?: Prisma.accountCreateNestedManyWithoutTenantInput
+  app_user?: Prisma.app_userCreateNestedManyWithoutTenantInput
+  audit_log?: Prisma.audit_logCreateNestedManyWithoutTenantInput
+  branch?: Prisma.branchCreateNestedManyWithoutTenantInput
+  fiscal_period?: Prisma.fiscal_periodCreateNestedManyWithoutTenantInput
+  role?: Prisma.roleCreateNestedManyWithoutTenantInput
+  supplier?: Prisma.supplierCreateNestedManyWithoutTenantInput
+}
+
+export type tenantUncheckedCreateWithoutApproval_ruleInput = {
+  id?: bigint | number
+  name: string
+  base_currency?: string
+  account?: Prisma.accountUncheckedCreateNestedManyWithoutTenantInput
+  app_user?: Prisma.app_userUncheckedCreateNestedManyWithoutTenantInput
+  audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutTenantInput
+  branch?: Prisma.branchUncheckedCreateNestedManyWithoutTenantInput
+  fiscal_period?: Prisma.fiscal_periodUncheckedCreateNestedManyWithoutTenantInput
+  role?: Prisma.roleUncheckedCreateNestedManyWithoutTenantInput
+  supplier?: Prisma.supplierUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type tenantCreateOrConnectWithoutApproval_ruleInput = {
+  where: Prisma.tenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.tenantCreateWithoutApproval_ruleInput, Prisma.tenantUncheckedCreateWithoutApproval_ruleInput>
+}
+
+export type tenantUpsertWithoutApproval_ruleInput = {
+  update: Prisma.XOR<Prisma.tenantUpdateWithoutApproval_ruleInput, Prisma.tenantUncheckedUpdateWithoutApproval_ruleInput>
+  create: Prisma.XOR<Prisma.tenantCreateWithoutApproval_ruleInput, Prisma.tenantUncheckedCreateWithoutApproval_ruleInput>
+  where?: Prisma.tenantWhereInput
+}
+
+export type tenantUpdateToOneWithWhereWithoutApproval_ruleInput = {
+  where?: Prisma.tenantWhereInput
+  data: Prisma.XOR<Prisma.tenantUpdateWithoutApproval_ruleInput, Prisma.tenantUncheckedUpdateWithoutApproval_ruleInput>
+}
+
+export type tenantUpdateWithoutApproval_ruleInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  base_currency?: Prisma.StringFieldUpdateOperationsInput | string
+  account?: Prisma.accountUpdateManyWithoutTenantNestedInput
+  app_user?: Prisma.app_userUpdateManyWithoutTenantNestedInput
+  audit_log?: Prisma.audit_logUpdateManyWithoutTenantNestedInput
+  branch?: Prisma.branchUpdateManyWithoutTenantNestedInput
+  fiscal_period?: Prisma.fiscal_periodUpdateManyWithoutTenantNestedInput
+  role?: Prisma.roleUpdateManyWithoutTenantNestedInput
+  supplier?: Prisma.supplierUpdateManyWithoutTenantNestedInput
+}
+
+export type tenantUncheckedUpdateWithoutApproval_ruleInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  base_currency?: Prisma.StringFieldUpdateOperationsInput | string
+  account?: Prisma.accountUncheckedUpdateManyWithoutTenantNestedInput
+  app_user?: Prisma.app_userUncheckedUpdateManyWithoutTenantNestedInput
+  audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutTenantNestedInput
+  branch?: Prisma.branchUncheckedUpdateManyWithoutTenantNestedInput
+  fiscal_period?: Prisma.fiscal_periodUncheckedUpdateManyWithoutTenantNestedInput
+  role?: Prisma.roleUncheckedUpdateManyWithoutTenantNestedInput
+  supplier?: Prisma.supplierUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -913,6 +1030,7 @@ export type tenantUncheckedUpdateWithoutSupplierInput = {
 export type TenantCountOutputType = {
   account: number
   app_user: number
+  approval_rule: number
   audit_log: number
   branch: number
   fiscal_period: number
@@ -923,6 +1041,7 @@ export type TenantCountOutputType = {
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | TenantCountOutputTypeCountAccountArgs
   app_user?: boolean | TenantCountOutputTypeCountApp_userArgs
+  approval_rule?: boolean | TenantCountOutputTypeCountApproval_ruleArgs
   audit_log?: boolean | TenantCountOutputTypeCountAudit_logArgs
   branch?: boolean | TenantCountOutputTypeCountBranchArgs
   fiscal_period?: boolean | TenantCountOutputTypeCountFiscal_periodArgs
@@ -952,6 +1071,13 @@ export type TenantCountOutputTypeCountAccountArgs<ExtArgs extends runtime.Types.
  */
 export type TenantCountOutputTypeCountApp_userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.app_userWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountApproval_ruleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.approval_ruleWhereInput
 }
 
 /**
@@ -996,6 +1122,7 @@ export type tenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   base_currency?: boolean
   account?: boolean | Prisma.tenant$accountArgs<ExtArgs>
   app_user?: boolean | Prisma.tenant$app_userArgs<ExtArgs>
+  approval_rule?: boolean | Prisma.tenant$approval_ruleArgs<ExtArgs>
   audit_log?: boolean | Prisma.tenant$audit_logArgs<ExtArgs>
   branch?: boolean | Prisma.tenant$branchArgs<ExtArgs>
   fiscal_period?: boolean | Prisma.tenant$fiscal_periodArgs<ExtArgs>
@@ -1026,6 +1153,7 @@ export type tenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type tenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | Prisma.tenant$accountArgs<ExtArgs>
   app_user?: boolean | Prisma.tenant$app_userArgs<ExtArgs>
+  approval_rule?: boolean | Prisma.tenant$approval_ruleArgs<ExtArgs>
   audit_log?: boolean | Prisma.tenant$audit_logArgs<ExtArgs>
   branch?: boolean | Prisma.tenant$branchArgs<ExtArgs>
   fiscal_period?: boolean | Prisma.tenant$fiscal_periodArgs<ExtArgs>
@@ -1041,6 +1169,7 @@ export type $tenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     account: Prisma.$accountPayload<ExtArgs>[]
     app_user: Prisma.$app_userPayload<ExtArgs>[]
+    approval_rule: Prisma.$approval_rulePayload<ExtArgs>[]
     audit_log: Prisma.$audit_logPayload<ExtArgs>[]
     branch: Prisma.$branchPayload<ExtArgs>[]
     fiscal_period: Prisma.$fiscal_periodPayload<ExtArgs>[]
@@ -1447,6 +1576,7 @@ export interface Prisma__tenantClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   account<T extends Prisma.tenant$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$accountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   app_user<T extends Prisma.tenant$app_userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$app_userArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$app_userPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approval_rule<T extends Prisma.tenant$approval_ruleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$approval_ruleArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$approval_rulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   audit_log<T extends Prisma.tenant$audit_logArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$audit_logArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_logPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branch<T extends Prisma.tenant$branchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$branchArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$branchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   fiscal_period<T extends Prisma.tenant$fiscal_periodArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenant$fiscal_periodArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$fiscal_periodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1922,6 +2052,30 @@ export type tenant$app_userArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.App_userScalarFieldEnum | Prisma.App_userScalarFieldEnum[]
+}
+
+/**
+ * tenant.approval_rule
+ */
+export type tenant$approval_ruleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the approval_rule
+   */
+  select?: Prisma.approval_ruleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the approval_rule
+   */
+  omit?: Prisma.approval_ruleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.approval_ruleInclude<ExtArgs> | null
+  where?: Prisma.approval_ruleWhereInput
+  orderBy?: Prisma.approval_ruleOrderByWithRelationInput | Prisma.approval_ruleOrderByWithRelationInput[]
+  cursor?: Prisma.approval_ruleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Approval_ruleScalarFieldEnum | Prisma.Approval_ruleScalarFieldEnum[]
 }
 
 /**

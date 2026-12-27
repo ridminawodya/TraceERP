@@ -67,6 +67,7 @@ export class PayablesController {
     const suppliers = await this.prisma.supplier.findMany({ where });
     const users = await this.prisma.app_user.findMany({ where });
     const email = (id: bigint | null) => users.find((u) => u.id === id)?.email ?? null;
+    const approvals = await this.prisma.invoice_approval.findMany({ where, orderBy: { created_at: 'asc' } });
     return invoices.map((i) => ({
       id: i.id.toString(),
       supplier: suppliers.find((s) => s.id === i.supplier_id)?.name ?? '',
@@ -76,6 +77,8 @@ export class PayablesController {
       createdBy: email(i.created_by), createdAt: i.created_at,
       approvedBy: email(i.approved_by), approvedAt: i.approved_at,
       paidBy: email(i.paid_by), paidAt: i.paid_at,
+      required: i.required_approvals,
+      approvals: approvals.filter((a) => a.invoice_id === i.id).map((a) => email(a.user_id)),
     }));
   }
 
@@ -93,6 +96,11 @@ export class PayablesController {
     await this.account(tenant_id, dto.expenseAccountId, 'expense');
     await this.account(tenant_id, dto.payableAccountId, 'liability');
 
+    const rule = await this.prisma.approval_rule.findFirst({
+      where: { tenant_id, above: { lt: amount } },
+      orderBy: { above: 'desc' },
+    });
+
     try {
       return await this.prisma.$transaction(async (tx) => {
         const invoice = await tx.supplier_invoice.create({
@@ -101,6 +109,7 @@ export class PayablesController {
             expense_account_id: BigInt(dto.expenseAccountId),
             payable_account_id: BigInt(dto.payableAccountId),
             created_by: auth.userId,
+            required_approvals: rule?.approvers ?? 1,
           },
         });
         await this.log(tx, auth, 'create', 'supplier_invoice', invoice.id);
@@ -126,17 +135,31 @@ export class PayablesController {
       throw new ForbiddenException('Amount is above your approval limit');
     }
 
-    await this.prisma.$transaction(async (tx) => {
+    const status = await this.prisma.$transaction(async (tx) => {
+      // This update locks the invoice, so approvals are counted one at a time
       const changed = await tx.supplier_invoice.updateMany({
         where: { id: invoice.id, status: 'submitted' },
-        data: { status: 'approved', approved_by: auth.userId, approved_at: new Date() },
+        data: { status: 'submitted' },
       });
       if (changed.count === 0) throw new ConflictException('Invoice is not waiting for approval');
+      const key = { invoice_id: invoice.id, user_id: auth.userId };
+      if (await tx.invoice_approval.count({ where: key })) {
+        throw new ConflictException('You have already approved this invoice');
+      }
+      await tx.invoice_approval.create({ data: { ...key, tenant_id: auth.tenantId } });
+      await this.log(tx, auth, 'approve', 'supplier_invoice', invoice.id);
+
+      const count = await tx.invoice_approval.count({ where: { invoice_id: invoice.id } });
+      if (count < invoice.required_approvals) return 'submitted';
+      await tx.supplier_invoice.update({
+        where: { id: invoice.id },
+        data: { status: 'approved', approved_by: auth.userId, approved_at: new Date() },
+      });
       await this.postJournal(tx, auth, invoice.created_by, `Invoice ${invoice.invoice_no}`,
         invoice.expense_account_id, invoice.payable_account_id, invoice.amount);
-      await this.log(tx, auth, 'approve', 'supplier_invoice', invoice.id);
+      return 'approved';
     }, { timeout: 30000 });
-    return { id, status: 'approved' };
+    return { id, status };
   }
 
   @Post('invoices/:id/pay')

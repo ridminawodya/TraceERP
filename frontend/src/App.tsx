@@ -12,6 +12,7 @@ import Reports from './Reports';
 import Simulator from './Simulator';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
+import Workflow from './Workflow';
 import './theme.css';
 import './dark.css';
 
@@ -68,6 +69,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
     ...(permissions.includes('user.manage') ? ['Users', 'Simulator'] : []),
+    ...(permissions.includes('workflow.manage') ? ['Workflow'] : []),
     ...(permissions.includes('audit.view') ? ['Audit log'] : []),
   ];
   const [tab, setTab] = useState(tabs[0]);
@@ -107,6 +109,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
       {tab === 'Reports' && <Reports token={token} />}
       {tab === 'Audit log' && <AuditLog token={token} />}
       {tab === 'Simulator' && <Simulator token={token} email={email} />}
+      {tab === 'Workflow' && <Workflow token={token} />}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}

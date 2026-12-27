@@ -411,7 +411,9 @@ export const ModelName = {
   tenant: 'tenant',
   user_role: 'user_role',
   user_session: 'user_session',
-  supplier_invoice: 'supplier_invoice'
+  supplier_invoice: 'supplier_invoice',
+  approval_rule: 'approval_rule',
+  invoice_approval: 'invoice_approval'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "app_user" | "audit_log" | "branch" | "fiscal_period" | "journal_entry" | "journal_line" | "permission" | "role" | "role_permission" | "supplier" | "tenant" | "user_role" | "user_session" | "supplier_invoice"
+    modelProps: "account" | "app_user" | "audit_log" | "branch" | "fiscal_period" | "journal_entry" | "journal_line" | "permission" | "role" | "role_permission" | "supplier" | "tenant" | "user_role" | "user_session" | "supplier_invoice" | "approval_rule" | "invoice_approval"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1543,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    approval_rule: {
+      payload: Prisma.$approval_rulePayload<ExtArgs>
+      fields: Prisma.approval_ruleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.approval_ruleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.approval_ruleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        findFirst: {
+          args: Prisma.approval_ruleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.approval_ruleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        findMany: {
+          args: Prisma.approval_ruleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>[]
+        }
+        create: {
+          args: Prisma.approval_ruleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        createMany: {
+          args: Prisma.approval_ruleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.approval_ruleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>[]
+        }
+        delete: {
+          args: Prisma.approval_ruleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        update: {
+          args: Prisma.approval_ruleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        deleteMany: {
+          args: Prisma.approval_ruleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.approval_ruleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.approval_ruleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>[]
+        }
+        upsert: {
+          args: Prisma.approval_ruleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$approval_rulePayload>
+        }
+        aggregate: {
+          args: Prisma.Approval_ruleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateApproval_rule>
+        }
+        groupBy: {
+          args: Prisma.approval_ruleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Approval_ruleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.approval_ruleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Approval_ruleCountAggregateOutputType> | number
+        }
+      }
+    }
+    invoice_approval: {
+      payload: Prisma.$invoice_approvalPayload<ExtArgs>
+      fields: Prisma.invoice_approvalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.invoice_approvalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.invoice_approvalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        findFirst: {
+          args: Prisma.invoice_approvalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.invoice_approvalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        findMany: {
+          args: Prisma.invoice_approvalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>[]
+        }
+        create: {
+          args: Prisma.invoice_approvalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        createMany: {
+          args: Prisma.invoice_approvalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.invoice_approvalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>[]
+        }
+        delete: {
+          args: Prisma.invoice_approvalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        update: {
+          args: Prisma.invoice_approvalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        deleteMany: {
+          args: Prisma.invoice_approvalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.invoice_approvalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.invoice_approvalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>[]
+        }
+        upsert: {
+          args: Prisma.invoice_approvalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$invoice_approvalPayload>
+        }
+        aggregate: {
+          args: Prisma.Invoice_approvalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInvoice_approval>
+        }
+        groupBy: {
+          args: Prisma.invoice_approvalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Invoice_approvalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.invoice_approvalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Invoice_approvalCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1745,10 +1895,31 @@ export const Supplier_invoiceScalarFieldEnum = {
   approved_by: 'approved_by',
   approved_at: 'approved_at',
   paid_by: 'paid_by',
-  paid_at: 'paid_at'
+  paid_at: 'paid_at',
+  required_approvals: 'required_approvals'
 } as const
 
 export type Supplier_invoiceScalarFieldEnum = (typeof Supplier_invoiceScalarFieldEnum)[keyof typeof Supplier_invoiceScalarFieldEnum]
+
+
+export const Approval_ruleScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  above: 'above',
+  approvers: 'approvers'
+} as const
+
+export type Approval_ruleScalarFieldEnum = (typeof Approval_ruleScalarFieldEnum)[keyof typeof Approval_ruleScalarFieldEnum]
+
+
+export const Invoice_approvalScalarFieldEnum = {
+  tenant_id: 'tenant_id',
+  invoice_id: 'invoice_id',
+  user_id: 'user_id',
+  created_at: 'created_at'
+} as const
+
+export type Invoice_approvalScalarFieldEnum = (typeof Invoice_approvalScalarFieldEnum)[keyof typeof Invoice_approvalScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2068,6 +2239,8 @@ export type GlobalOmitConfig = {
   user_role?: Prisma.user_roleOmit
   user_session?: Prisma.user_sessionOmit
   supplier_invoice?: Prisma.supplier_invoiceOmit
+  approval_rule?: Prisma.approval_ruleOmit
+  invoice_approval?: Prisma.invoice_approvalOmit
 }
 
 /* Types for Logging */

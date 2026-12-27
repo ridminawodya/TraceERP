@@ -138,3 +138,12 @@ test('keeps invoices separate between companies', async () => {
   assert.deepEqual(await ok('/payables/invoices', other), []);
   assert.equal((await approve(id, other)).status, 404);
 });
+
+test('needs two different approvers above the rule amount', async () => {
+  await ok('/workflow', admin, { above: '800', approvers: 2 });
+  const id = await enter('A-6', '900.00');
+  assert.equal((await approve(id, approver.token)).data.status, 'submitted');
+  assert.equal((await approve(id, approver.token)).status, 409);
+  assert.equal((await pay(id)).status, 409);
+  assert.equal((await approve(id, admin)).data.status, 'approved');
+});

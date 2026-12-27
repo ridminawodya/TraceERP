@@ -65,7 +65,9 @@ export const ModelName = {
   tenant: 'tenant',
   user_role: 'user_role',
   user_session: 'user_session',
-  supplier_invoice: 'supplier_invoice'
+  supplier_invoice: 'supplier_invoice',
+  approval_rule: 'approval_rule',
+  invoice_approval: 'invoice_approval'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -249,10 +251,31 @@ export const Supplier_invoiceScalarFieldEnum = {
   approved_by: 'approved_by',
   approved_at: 'approved_at',
   paid_by: 'paid_by',
-  paid_at: 'paid_at'
+  paid_at: 'paid_at',
+  required_approvals: 'required_approvals'
 } as const
 
 export type Supplier_invoiceScalarFieldEnum = (typeof Supplier_invoiceScalarFieldEnum)[keyof typeof Supplier_invoiceScalarFieldEnum]
+
+
+export const Approval_ruleScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  above: 'above',
+  approvers: 'approvers'
+} as const
+
+export type Approval_ruleScalarFieldEnum = (typeof Approval_ruleScalarFieldEnum)[keyof typeof Approval_ruleScalarFieldEnum]
+
+
+export const Invoice_approvalScalarFieldEnum = {
+  tenant_id: 'tenant_id',
+  invoice_id: 'invoice_id',
+  user_id: 'user_id',
+  created_at: 'created_at'
+} as const
+
+export type Invoice_approvalScalarFieldEnum = (typeof Invoice_approvalScalarFieldEnum)[keyof typeof Invoice_approvalScalarFieldEnum]
 
 
 export const SortOrder = {
