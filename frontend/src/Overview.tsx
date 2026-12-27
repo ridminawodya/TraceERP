@@ -75,9 +75,9 @@ export default function Overview({ token }: { token: string }) {
       <section className="card">
         <h2>Time travel</h2>
         <p>Balances on {asOf}</p>
-        <input className="slider" type="range" min={0} max={60} value={60 - back}
+        <input className="slider" type="range" min={0} max={365} value={365 - back}
           aria-label="Date of balances"
-          onChange={(e) => setBack(60 - Number(e.target.value))} />
+          onChange={(e) => setBack(365 - Number(e.target.value))} />
         {rows.map((r) => (
           <button className="bar" key={r.id} onClick={() => open(r.id)}>
             <span>{r.name}</span>
