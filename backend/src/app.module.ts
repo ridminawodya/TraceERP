@@ -12,13 +12,14 @@ import { PeriodsController } from './ledger/periods.controller';
 import { TraceController } from './ledger/trace.controller';
 import { PayablesController } from './payables/payables.controller';
 import { PrismaService } from './prisma/prisma.service';
+import { ReportsController } from './reports/reports.controller';
 import { RolesController } from './roles/roles.controller';
 import { UsersController } from './users/users.controller';
 
 @Module({
   controllers: [
     AppController, AuthController, AccountsController, UsersController, RolesController,
-    LedgerController, TraceController, DraftsController, PeriodsController, PayablesController,
+    LedgerController, TraceController, DraftsController, PeriodsController, PayablesController, ReportsController,
   ],
   providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })

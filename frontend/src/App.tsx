@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
 import Accounts from './Accounts';
+import AuditLog from './AuditLog';
 import { api } from './api';
 import Journals from './Journals';
 import Landing from './Landing';
 import Overview from './Overview';
 import Payables from './Payables';
 import Periods from './Periods';
+import Reports from './Reports';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
 import './theme.css';
@@ -61,9 +63,11 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
     ...(canPost ? ['Overview'] : []),
     ...(canCreate || canPost ? ['Journals'] : []),
     ...(permissions.includes('invoice.view') ? ['Payables'] : []),
+    ...(canPost ? ['Reports'] : []),
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
     ...(permissions.includes('user.manage') ? ['Users'] : []),
+    ...(permissions.includes('audit.view') ? ['Audit log'] : []),
   ];
   const [tab, setTab] = useState(tabs[0]);
 
@@ -99,6 +103,8 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
         </>
       )}
       {tab === 'Payables' && <Payables token={token} email={email} permissions={permissions} />}
+      {tab === 'Reports' && <Reports token={token} />}
+      {tab === 'Audit log' && <AuditLog token={token} />}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}
