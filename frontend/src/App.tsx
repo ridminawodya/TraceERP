@@ -5,6 +5,7 @@ import { api } from './api';
 import Journals from './Journals';
 import Periods from './Periods';
 import TrialBalance from './TrialBalance';
+import Users from './Users';
 
 type Session = { token: string; email: string; permissions: string[] };
 
@@ -51,6 +52,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
     ...(canCreate || canPost ? ['Journals'] : []),
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
+    ...(permissions.includes('user.manage') ? ['Users'] : []),
   ];
   const [tab, setTab] = useState(tabs[0]);
 
@@ -86,6 +88,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
       )}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
+      {tab === 'Users' && <Users token={token} email={email} />}
       {tabs.length === 0 && <p className="card">You don’t have access to any features.</p>}
     </main>
   );
