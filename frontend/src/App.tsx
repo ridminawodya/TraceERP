@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { SyntheticEvent } from 'react';
+import Accounts from './Accounts';
 import { api } from './api';
 import Journals from './Journals';
+import Periods from './Periods';
 import TrialBalance from './TrialBalance';
 
 type Session = { token: string; email: string; permissions: string[] };
@@ -45,6 +47,13 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
   const canCreate = permissions.includes('journal.create');
   const canPost = permissions.includes('journal.post');
 
+  const tabs = [
+    ...(canCreate || canPost ? ['Journals'] : []),
+    ...(permissions.includes('account.manage') ? ['Accounts'] : []),
+    ...(permissions.includes('period.close') ? ['Periods'] : []),
+  ];
+  const [tab, setTab] = useState(tabs[0]);
+
   async function logout() {
     await api('/auth/logout', token, {}).catch(() => undefined);
     onLogout();
@@ -59,12 +68,25 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
         </div>
       </header>
 
-      <Journals token={token} canCreate={canCreate} canPost={canPost}
-        onPosted={() => setVersion((v) => v + 1)} />
-      {canPost && <TrialBalance token={token} version={version} />}
-      {!canCreate && !canPost && (
-        <p className="card">You don’t have access to any journal features.</p>
+      <nav className="row tabs">
+        {tabs.map((name) => (
+          <button key={name} className={name === tab ? '' : 'inactive'}
+            onClick={() => setTab(name)}>
+            {name}
+          </button>
+        ))}
+      </nav>
+
+      {tab === 'Journals' && (
+        <>
+          <Journals token={token} canCreate={canCreate} canPost={canPost}
+            onPosted={() => setVersion((v) => v + 1)} />
+          {canPost && <TrialBalance token={token} version={version} />}
+        </>
       )}
+      {tab === 'Accounts' && <Accounts token={token} />}
+      {tab === 'Periods' && <Periods token={token} />}
+      {tabs.length === 0 && <p className="card">You don’t have access to any features.</p>}
     </main>
   );
 }

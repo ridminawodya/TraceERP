@@ -8,6 +8,7 @@ import { AuthService } from './auth/auth.service';
 import { PermissionGuard } from './auth/permission.guard';
 import { DraftsController } from './ledger/drafts.controller';
 import { LedgerController } from './ledger/ledger.controller';
+import { PeriodsController } from './ledger/periods.controller';
 import { TraceController } from './ledger/trace.controller';
 import { PrismaService } from './prisma/prisma.service';
 import { RolesController } from './roles/roles.controller';
@@ -23,6 +24,7 @@ import { UsersController } from './users/users.controller';
     LedgerController,
     TraceController,
     DraftsController,
+    PeriodsController,
   ],
   providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })
