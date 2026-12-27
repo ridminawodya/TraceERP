@@ -1,0 +1,40 @@
+:root { color-scheme: dark; --ink: #e8eefc; --blue: #6d8cff; --paper: #0b1120; --panel: #131c31; --rule: #27344f; --green: #34d399; }
+body { color: #cbd5e8; background: radial-gradient(circle at 80% -10%, #1b2750, var(--paper) 55%) fixed; }
+.card { background: var(--panel); border-color: var(--rule); }
+input, select { background: #0e1628; color: var(--ink); border-color: var(--rule); }
+button { background: #3b5bdb; border-color: #3b5bdb; }
+button:hover { background: #4c6ef5; box-shadow: 0 0 18px #6d8cff55; }
+button.link, button.link:hover { background: none; box-shadow: none; color: #9db1ff; }
+button.inactive { background: transparent; color: #9db1ff; border-color: var(--rule); }
+button.inactive:hover, tbody tr:hover, .chip { background: #1c2844; }
+th { background: #0e1628; color: #93a4c4; }
+th, td { border-color: var(--rule); }
+.error { color: #fca5a5; }
+.figure { background: #1c2a52; border-color: var(--blue); }
+.figure:hover { background: #243566; }
+.trace li span { color: #93a4c4; }
+
+.shell { max-width: 1180px; display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 24px; align-items: start; }
+.shell header { grid-column: 1 / -1; }
+.shell .tabs { flex-direction: column; position: sticky; top: 16px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats strong { display: block; font: 500 2.2rem 'Newsreader', Georgia, serif; color: var(--ink); }
+.slider { width: 100%; padding: 0; accent-color: var(--green); margin-bottom: 16px; }
+.bar { display: grid; grid-template-columns: 110px 1fr 120px; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border-color: transparent; }
+.bar:hover { background: #1c2844; }
+.rail { height: 12px; border-radius: 6px; background: #0e1628; overflow: hidden; }
+.rail i { display: block; height: 100%; background: linear-gradient(90deg, #3b5bdb, var(--green)); transition: width .7s cubic-bezier(.2,.8,.2,1); }
+.rail i.credit { background: linear-gradient(90deg, #7c3aed, #f472b6); }
+.shade { position: fixed; inset: 0; background: #0008; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); overflow-y: auto; padding: 24px; background: var(--panel); border-left: 1px solid var(--rule); animation: slide .3s ease; }
+@keyframes slide { from { transform: translateX(100%); } to { transform: none; } }
+
+@media (max-width: 760px) {
+  .shell, .stats { grid-template-columns: 1fr; }
+  .shell .tabs { flex-direction: row; position: static; }
+  .bar { grid-template-columns: 80px 1fr 90px; }
+}
+
+:root { background: var(--paper); }
+body { display: flow-root; }

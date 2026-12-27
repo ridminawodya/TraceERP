@@ -4,10 +4,12 @@ import Accounts from './Accounts';
 import { api } from './api';
 import Journals from './Journals';
 import Landing from './Landing';
+import Overview from './Overview';
 import Periods from './Periods';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
 import './theme.css';
+import './dark.css';
 
 const FONTS =
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap';
@@ -55,6 +57,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
   const canPost = permissions.includes('journal.post');
 
   const tabs = [
+    ...(canPost ? ['Overview'] : []),
     ...(canCreate || canPost ? ['Journals'] : []),
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
@@ -68,7 +71,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
   }
 
   return (
-    <main>
+    <main className="shell">
       <header>
         <h1>TraceERP</h1>
         <div>
@@ -84,6 +87,8 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
         ))}
       </nav>
 
+      <div>
+      {tab === 'Overview' && <Overview token={token} />}
       {tab === 'Journals' && (
         <>
           <Journals token={token} canCreate={canCreate} canPost={canPost}
@@ -95,6 +100,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}
       {tabs.length === 0 && <p className="card">You don’t have access to any features.</p>}
+      </div>
     </main>
   );
 }
