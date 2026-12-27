@@ -1,0 +1,7 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.perm { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; color: #7f8fb0; animation: pop .35s ease both; }
+.perm.on { color: var(--ink); border-color: var(--green); box-shadow: inset 3px 0 0 var(--green); }
+.verdict { font: 500 1.3rem 'Newsreader', Georgia, serif; animation: pop .35s ease both; }
+.verdict.yes { color: var(--green); }
+.verdict.no { color: #fca5a5; }
+@keyframes pop { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }

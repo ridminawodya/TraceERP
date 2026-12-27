@@ -9,6 +9,7 @@ import Overview from './Overview';
 import Payables from './Payables';
 import Periods from './Periods';
 import Reports from './Reports';
+import Simulator from './Simulator';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
 import './theme.css';
@@ -66,7 +67,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
     ...(canPost ? ['Reports'] : []),
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
-    ...(permissions.includes('user.manage') ? ['Users'] : []),
+    ...(permissions.includes('user.manage') ? ['Users', 'Simulator'] : []),
     ...(permissions.includes('audit.view') ? ['Audit log'] : []),
   ];
   const [tab, setTab] = useState(tabs[0]);
@@ -105,6 +106,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
       {tab === 'Payables' && <Payables token={token} email={email} permissions={permissions} />}
       {tab === 'Reports' && <Reports token={token} />}
       {tab === 'Audit log' && <AuditLog token={token} />}
+      {tab === 'Simulator' && <Simulator token={token} email={email} />}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}
