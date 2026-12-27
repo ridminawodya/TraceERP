@@ -111,3 +111,8 @@ export type user_role = Prisma.user_roleModel
  * 
  */
 export type user_session = Prisma.user_sessionModel
+/**
+ * Model supplier_invoice
+ * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ */
+export type supplier_invoice = Prisma.supplier_invoiceModel

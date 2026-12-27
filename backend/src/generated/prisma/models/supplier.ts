@@ -205,6 +205,7 @@ export type supplierWhereInput = {
   tenant_id?: Prisma.BigIntFilter<"supplier"> | bigint | number
   name?: Prisma.StringFilter<"supplier"> | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
+  supplier_invoice?: Prisma.Supplier_invoiceListRelationFilter
 }
 
 export type supplierOrderByWithRelationInput = {
@@ -212,6 +213,7 @@ export type supplierOrderByWithRelationInput = {
   tenant_id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   tenant?: Prisma.tenantOrderByWithRelationInput
+  supplier_invoice?: Prisma.supplier_invoiceOrderByRelationAggregateInput
 }
 
 export type supplierWhereUniqueInput = Prisma.AtLeast<{
@@ -223,6 +225,7 @@ export type supplierWhereUniqueInput = Prisma.AtLeast<{
   tenant_id?: Prisma.BigIntFilter<"supplier"> | bigint | number
   name?: Prisma.StringFilter<"supplier"> | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
+  supplier_invoice?: Prisma.Supplier_invoiceListRelationFilter
 }, "id" | "tenant_id_id">
 
 export type supplierOrderByWithAggregationInput = {
@@ -249,24 +252,28 @@ export type supplierCreateInput = {
   id?: bigint | number
   name: string
   tenant: Prisma.tenantCreateNestedOneWithoutSupplierInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutSupplierInput
 }
 
 export type supplierUncheckedCreateInput = {
   id?: bigint | number
   tenant_id: bigint | number
   name: string
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type supplierUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   tenant?: Prisma.tenantUpdateOneRequiredWithoutSupplierNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutSupplierNestedInput
 }
 
 export type supplierUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   tenant_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type supplierCreateManyInput = {
@@ -329,6 +336,11 @@ export type supplierOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type SupplierScalarRelationFilter = {
+  is?: Prisma.supplierWhereInput
+  isNot?: Prisma.supplierWhereInput
+}
+
 export type supplierCreateNestedManyWithoutTenantInput = {
   create?: Prisma.XOR<Prisma.supplierCreateWithoutTenantInput, Prisma.supplierUncheckedCreateWithoutTenantInput> | Prisma.supplierCreateWithoutTenantInput[] | Prisma.supplierUncheckedCreateWithoutTenantInput[]
   connectOrCreate?: Prisma.supplierCreateOrConnectWithoutTenantInput | Prisma.supplierCreateOrConnectWithoutTenantInput[]
@@ -371,14 +383,30 @@ export type supplierUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.supplierScalarWhereInput | Prisma.supplierScalarWhereInput[]
 }
 
+export type supplierCreateNestedOneWithoutSupplier_invoiceInput = {
+  create?: Prisma.XOR<Prisma.supplierCreateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedCreateWithoutSupplier_invoiceInput>
+  connectOrCreate?: Prisma.supplierCreateOrConnectWithoutSupplier_invoiceInput
+  connect?: Prisma.supplierWhereUniqueInput
+}
+
+export type supplierUpdateOneRequiredWithoutSupplier_invoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.supplierCreateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedCreateWithoutSupplier_invoiceInput>
+  connectOrCreate?: Prisma.supplierCreateOrConnectWithoutSupplier_invoiceInput
+  upsert?: Prisma.supplierUpsertWithoutSupplier_invoiceInput
+  connect?: Prisma.supplierWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.supplierUpdateToOneWithWhereWithoutSupplier_invoiceInput, Prisma.supplierUpdateWithoutSupplier_invoiceInput>, Prisma.supplierUncheckedUpdateWithoutSupplier_invoiceInput>
+}
+
 export type supplierCreateWithoutTenantInput = {
   id?: bigint | number
   name: string
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutSupplierInput
 }
 
 export type supplierUncheckedCreateWithoutTenantInput = {
   id?: bigint | number
   name: string
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutSupplierInput
 }
 
 export type supplierCreateOrConnectWithoutTenantInput = {
@@ -416,6 +444,46 @@ export type supplierScalarWhereInput = {
   name?: Prisma.StringFilter<"supplier"> | string
 }
 
+export type supplierCreateWithoutSupplier_invoiceInput = {
+  id?: bigint | number
+  name: string
+  tenant: Prisma.tenantCreateNestedOneWithoutSupplierInput
+}
+
+export type supplierUncheckedCreateWithoutSupplier_invoiceInput = {
+  id?: bigint | number
+  tenant_id: bigint | number
+  name: string
+}
+
+export type supplierCreateOrConnectWithoutSupplier_invoiceInput = {
+  where: Prisma.supplierWhereUniqueInput
+  create: Prisma.XOR<Prisma.supplierCreateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedCreateWithoutSupplier_invoiceInput>
+}
+
+export type supplierUpsertWithoutSupplier_invoiceInput = {
+  update: Prisma.XOR<Prisma.supplierUpdateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedUpdateWithoutSupplier_invoiceInput>
+  create: Prisma.XOR<Prisma.supplierCreateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedCreateWithoutSupplier_invoiceInput>
+  where?: Prisma.supplierWhereInput
+}
+
+export type supplierUpdateToOneWithWhereWithoutSupplier_invoiceInput = {
+  where?: Prisma.supplierWhereInput
+  data: Prisma.XOR<Prisma.supplierUpdateWithoutSupplier_invoiceInput, Prisma.supplierUncheckedUpdateWithoutSupplier_invoiceInput>
+}
+
+export type supplierUpdateWithoutSupplier_invoiceInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  tenant?: Prisma.tenantUpdateOneRequiredWithoutSupplierNestedInput
+}
+
+export type supplierUncheckedUpdateWithoutSupplier_invoiceInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  tenant_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type supplierCreateManyTenantInput = {
   id?: bigint | number
   name: string
@@ -424,11 +492,13 @@ export type supplierCreateManyTenantInput = {
 export type supplierUpdateWithoutTenantInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutSupplierNestedInput
 }
 
 export type supplierUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutSupplierNestedInput
 }
 
 export type supplierUncheckedUpdateManyWithoutTenantInput = {
@@ -437,12 +507,43 @@ export type supplierUncheckedUpdateManyWithoutTenantInput = {
 }
 
 
+/**
+ * Count Type SupplierCountOutputType
+ */
+
+export type SupplierCountOutputType = {
+  supplier_invoice: number
+}
+
+export type SupplierCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  supplier_invoice?: boolean | SupplierCountOutputTypeCountSupplier_invoiceArgs
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierCountOutputType
+   */
+  select?: Prisma.SupplierCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SupplierCountOutputType without action
+ */
+export type SupplierCountOutputTypeCountSupplier_invoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.supplier_invoiceWhereInput
+}
+
 
 export type supplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenant_id?: boolean
   name?: boolean
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
+  supplier_invoice?: boolean | Prisma.supplier$supplier_invoiceArgs<ExtArgs>
+  _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["supplier"]>
 
 export type supplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -468,6 +569,8 @@ export type supplierSelectScalar = {
 export type supplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenant_id" | "name", ExtArgs["result"]["supplier"]>
 export type supplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
+  supplier_invoice?: boolean | Prisma.supplier$supplier_invoiceArgs<ExtArgs>
+  _count?: boolean | Prisma.SupplierCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type supplierIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
@@ -480,6 +583,7 @@ export type $supplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "supplier"
   objects: {
     tenant: Prisma.$tenantPayload<ExtArgs>
+    supplier_invoice: Prisma.$supplier_invoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -880,6 +984,7 @@ readonly fields: supplierFieldRefs;
 export interface Prisma__supplierClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.tenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenantDefaultArgs<ExtArgs>>): Prisma.Prisma__tenantClient<runtime.Types.Result.GetResult<Prisma.$tenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  supplier_invoice<T extends Prisma.supplier$supplier_invoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.supplier$supplier_invoiceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$supplier_invoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1310,6 +1415,30 @@ export type supplierDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many suppliers to delete.
    */
   limit?: number
+}
+
+/**
+ * supplier.supplier_invoice
+ */
+export type supplier$supplier_invoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the supplier_invoice
+   */
+  select?: Prisma.supplier_invoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the supplier_invoice
+   */
+  omit?: Prisma.supplier_invoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.supplier_invoiceInclude<ExtArgs> | null
+  where?: Prisma.supplier_invoiceWhereInput
+  orderBy?: Prisma.supplier_invoiceOrderByWithRelationInput | Prisma.supplier_invoiceOrderByWithRelationInput[]
+  cursor?: Prisma.supplier_invoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Supplier_invoiceScalarFieldEnum | Prisma.Supplier_invoiceScalarFieldEnum[]
 }
 
 /**

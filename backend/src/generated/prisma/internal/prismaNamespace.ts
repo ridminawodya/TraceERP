@@ -410,7 +410,8 @@ export const ModelName = {
   supplier: 'supplier',
   tenant: 'tenant',
   user_role: 'user_role',
-  user_session: 'user_session'
+  user_session: 'user_session',
+  supplier_invoice: 'supplier_invoice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -426,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "app_user" | "audit_log" | "branch" | "fiscal_period" | "journal_entry" | "journal_line" | "permission" | "role" | "role_permission" | "supplier" | "tenant" | "user_role" | "user_session"
+    modelProps: "account" | "app_user" | "audit_log" | "branch" | "fiscal_period" | "journal_entry" | "journal_line" | "permission" | "role" | "role_permission" | "supplier" | "tenant" | "user_role" | "user_session" | "supplier_invoice"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1466,6 +1467,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    supplier_invoice: {
+      payload: Prisma.$supplier_invoicePayload<ExtArgs>
+      fields: Prisma.supplier_invoiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.supplier_invoiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.supplier_invoiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        findFirst: {
+          args: Prisma.supplier_invoiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.supplier_invoiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        findMany: {
+          args: Prisma.supplier_invoiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>[]
+        }
+        create: {
+          args: Prisma.supplier_invoiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        createMany: {
+          args: Prisma.supplier_invoiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.supplier_invoiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>[]
+        }
+        delete: {
+          args: Prisma.supplier_invoiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        update: {
+          args: Prisma.supplier_invoiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        deleteMany: {
+          args: Prisma.supplier_invoiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.supplier_invoiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.supplier_invoiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>[]
+        }
+        upsert: {
+          args: Prisma.supplier_invoiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$supplier_invoicePayload>
+        }
+        aggregate: {
+          args: Prisma.Supplier_invoiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSupplier_invoice>
+        }
+        groupBy: {
+          args: Prisma.supplier_invoiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Supplier_invoiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.supplier_invoiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Supplier_invoiceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1654,6 +1729,26 @@ export const User_sessionScalarFieldEnum = {
 } as const
 
 export type User_sessionScalarFieldEnum = (typeof User_sessionScalarFieldEnum)[keyof typeof User_sessionScalarFieldEnum]
+
+
+export const Supplier_invoiceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  supplier_id: 'supplier_id',
+  invoice_no: 'invoice_no',
+  amount: 'amount',
+  expense_account_id: 'expense_account_id',
+  payable_account_id: 'payable_account_id',
+  status: 'status',
+  created_by: 'created_by',
+  created_at: 'created_at',
+  approved_by: 'approved_by',
+  approved_at: 'approved_at',
+  paid_by: 'paid_by',
+  paid_at: 'paid_at'
+} as const
+
+export type Supplier_invoiceScalarFieldEnum = (typeof Supplier_invoiceScalarFieldEnum)[keyof typeof Supplier_invoiceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1972,6 +2067,7 @@ export type GlobalOmitConfig = {
   tenant?: Prisma.tenantOmit
   user_role?: Prisma.user_roleOmit
   user_session?: Prisma.user_sessionOmit
+  supplier_invoice?: Prisma.supplier_invoiceOmit
 }
 
 /* Types for Logging */

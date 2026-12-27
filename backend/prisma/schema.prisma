@@ -10,13 +10,15 @@ datasource db {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model account {
-  id           BigInt         @id @default(autoincrement())
-  tenant_id    BigInt
-  code         String
-  name         String
-  type         String
-  tenant       tenant         @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  journal_line journal_line[]
+  id                                                                      BigInt             @id @default(autoincrement())
+  tenant_id                                                               BigInt
+  code                                                                    String
+  name                                                                    String
+  type                                                                    String
+  tenant                                                                  tenant             @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  journal_line                                                            journal_line[]
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount supplier_invoice[] @relation("supplier_invoice_tenant_id_expense_account_idToaccount")
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount supplier_invoice[] @relation("supplier_invoice_tenant_id_payable_account_idToaccount")
 
   @@unique([tenant_id, code])
   @@unique([tenant_id, id])
@@ -24,16 +26,17 @@ model account {
 
 /// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
 model app_user {
-  id            BigInt          @id @default(autoincrement())
-  tenant_id     BigInt
-  email         String
-  password_hash String
-  is_active     Boolean         @default(true)
-  tenant        tenant          @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  audit_log     audit_log[]
-  journal_entry journal_entry[]
-  user_role     user_role[]
-  user_session  user_session[]
+  id               BigInt             @id @default(autoincrement())
+  tenant_id        BigInt
+  email            String
+  password_hash    String
+  is_active        Boolean            @default(true)
+  tenant           tenant             @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  audit_log        audit_log[]
+  journal_entry    journal_entry[]
+  supplier_invoice supplier_invoice[]
+  user_role        user_role[]
+  user_session     user_session[]
 
   @@unique([tenant_id, id])
 }
@@ -145,10 +148,11 @@ model role_permission {
 }
 
 model supplier {
-  id        BigInt @id @default(autoincrement())
-  tenant_id BigInt
-  name      String
-  tenant    tenant @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id               BigInt             @id @default(autoincrement())
+  tenant_id        BigInt
+  name             String
+  tenant           tenant             @relation(fields: [tenant_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  supplier_invoice supplier_invoice[]
 
   @@unique([tenant_id, id])
 }
@@ -186,4 +190,28 @@ model user_session {
   expires_at DateTime  @db.Timestamptz(6)
   revoked_at DateTime? @db.Timestamptz(6)
   app_user   app_user  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model supplier_invoice {
+  id                                                             BigInt    @id @default(autoincrement())
+  tenant_id                                                      BigInt
+  supplier_id                                                    BigInt
+  invoice_no                                                     String
+  amount                                                         Decimal   @db.Decimal(18, 2)
+  expense_account_id                                             BigInt
+  payable_account_id                                             BigInt
+  status                                                         String    @default("submitted")
+  created_by                                                     BigInt
+  created_at                                                     DateTime  @default(now()) @db.Timestamptz(6)
+  approved_by                                                    BigInt?
+  approved_at                                                    DateTime? @db.Timestamptz(6)
+  paid_by                                                        BigInt?
+  paid_at                                                        DateTime? @db.Timestamptz(6)
+  app_user                                                       app_user  @relation(fields: [tenant_id, created_by], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  account_supplier_invoice_tenant_id_expense_account_idToaccount account   @relation("supplier_invoice_tenant_id_expense_account_idToaccount", fields: [tenant_id, expense_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  account_supplier_invoice_tenant_id_payable_account_idToaccount account   @relation("supplier_invoice_tenant_id_payable_account_idToaccount", fields: [tenant_id, payable_account_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+  supplier                                                       supplier  @relation(fields: [tenant_id, supplier_id], references: [tenant_id, id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([tenant_id, supplier_id, invoice_no])
 }

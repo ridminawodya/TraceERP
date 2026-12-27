@@ -222,6 +222,8 @@ export type accountWhereInput = {
   type?: Prisma.StringFilter<"account"> | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
   journal_line?: Prisma.Journal_lineListRelationFilter
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.Supplier_invoiceListRelationFilter
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.Supplier_invoiceListRelationFilter
 }
 
 export type accountOrderByWithRelationInput = {
@@ -232,6 +234,8 @@ export type accountOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   tenant?: Prisma.tenantOrderByWithRelationInput
   journal_line?: Prisma.journal_lineOrderByRelationAggregateInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceOrderByRelationAggregateInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceOrderByRelationAggregateInput
 }
 
 export type accountWhereUniqueInput = Prisma.AtLeast<{
@@ -247,6 +251,8 @@ export type accountWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.StringFilter<"account"> | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
   journal_line?: Prisma.Journal_lineListRelationFilter
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.Supplier_invoiceListRelationFilter
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.Supplier_invoiceListRelationFilter
 }, "id" | "tenant_id_code" | "tenant_id_id">
 
 export type accountOrderByWithAggregationInput = {
@@ -280,6 +286,8 @@ export type accountCreateInput = {
   type: string
   tenant: Prisma.tenantCreateNestedOneWithoutAccountInput
   journal_line?: Prisma.journal_lineCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountUncheckedCreateInput = {
@@ -289,6 +297,8 @@ export type accountUncheckedCreateInput = {
   name: string
   type: string
   journal_line?: Prisma.journal_lineUncheckedCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountUpdateInput = {
@@ -298,6 +308,8 @@ export type accountUpdateInput = {
   type?: Prisma.StringFieldUpdateOperationsInput | string
   tenant?: Prisma.tenantUpdateOneRequiredWithoutAccountNestedInput
   journal_line?: Prisma.journal_lineUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountUncheckedUpdateInput = {
@@ -307,6 +319,8 @@ export type accountUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   journal_line?: Prisma.journal_lineUncheckedUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountCreateManyInput = {
@@ -459,12 +473,42 @@ export type accountUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.accountScalarWhereInput | Prisma.accountScalarWhereInput[]
 }
 
+export type accountCreateNestedOneWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  create?: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+  connectOrCreate?: Prisma.accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  connect?: Prisma.accountWhereUniqueInput
+}
+
+export type accountCreateNestedOneWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  create?: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+  connectOrCreate?: Prisma.accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput
+  connect?: Prisma.accountWhereUniqueInput
+}
+
+export type accountUpdateOneRequiredWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput = {
+  create?: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+  connectOrCreate?: Prisma.accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  upsert?: Prisma.accountUpsertWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  connect?: Prisma.accountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.accountUpdateToOneWithWhereWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+}
+
+export type accountUpdateOneRequiredWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput = {
+  create?: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+  connectOrCreate?: Prisma.accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput
+  upsert?: Prisma.accountUpsertWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput
+  connect?: Prisma.accountWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.accountUpdateToOneWithWhereWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+}
+
 export type accountCreateWithoutJournal_lineInput = {
   id?: bigint | number
   code: string
   name: string
   type: string
   tenant: Prisma.tenantCreateNestedOneWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountUncheckedCreateWithoutJournal_lineInput = {
@@ -473,6 +517,8 @@ export type accountUncheckedCreateWithoutJournal_lineInput = {
   code: string
   name: string
   type: string
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountCreateOrConnectWithoutJournal_lineInput = {
@@ -497,6 +543,8 @@ export type accountUpdateWithoutJournal_lineInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   tenant?: Prisma.tenantUpdateOneRequiredWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountUncheckedUpdateWithoutJournal_lineInput = {
@@ -505,6 +553,8 @@ export type accountUncheckedUpdateWithoutJournal_lineInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountCreateWithoutTenantInput = {
@@ -513,6 +563,8 @@ export type accountCreateWithoutTenantInput = {
   name: string
   type: string
   journal_line?: Prisma.journal_lineCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountUncheckedCreateWithoutTenantInput = {
@@ -521,6 +573,8 @@ export type accountUncheckedCreateWithoutTenantInput = {
   name: string
   type: string
   journal_line?: Prisma.journal_lineUncheckedCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
 }
 
 export type accountCreateOrConnectWithoutTenantInput = {
@@ -560,6 +614,118 @@ export type accountScalarWhereInput = {
   type?: Prisma.StringFilter<"account"> | string
 }
 
+export type accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  id?: bigint | number
+  code: string
+  name: string
+  type: string
+  tenant: Prisma.tenantCreateNestedOneWithoutAccountInput
+  journal_line?: Prisma.journal_lineCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
+}
+
+export type accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  id?: bigint | number
+  tenant_id: bigint | number
+  code: string
+  name: string
+  type: string
+  journal_line?: Prisma.journal_lineUncheckedCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountInput
+}
+
+export type accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  where: Prisma.accountWhereUniqueInput
+  create: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+}
+
+export type accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  id?: bigint | number
+  code: string
+  name: string
+  type: string
+  tenant: Prisma.tenantCreateNestedOneWithoutAccountInput
+  journal_line?: Prisma.journal_lineCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+}
+
+export type accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  id?: bigint | number
+  tenant_id: bigint | number
+  code: string
+  name: string
+  type: string
+  journal_line?: Prisma.journal_lineUncheckedCreateNestedManyWithoutAccountInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountInput
+}
+
+export type accountCreateOrConnectWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  where: Prisma.accountWhereUniqueInput
+  create: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+}
+
+export type accountUpsertWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  update: Prisma.XOR<Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+  create: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+  where?: Prisma.accountWhereInput
+}
+
+export type accountUpdateToOneWithWhereWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  where?: Prisma.accountWhereInput
+  data: Prisma.XOR<Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput>
+}
+
+export type accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  tenant?: Prisma.tenantUpdateOneRequiredWithoutAccountNestedInput
+  journal_line?: Prisma.journal_lineUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
+}
+
+export type accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  tenant_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  journal_line?: Prisma.journal_lineUncheckedUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
+}
+
+export type accountUpsertWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  update: Prisma.XOR<Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+  create: Prisma.XOR<Prisma.accountCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedCreateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+  where?: Prisma.accountWhereInput
+}
+
+export type accountUpdateToOneWithWhereWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  where?: Prisma.accountWhereInput
+  data: Prisma.XOR<Prisma.accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput, Prisma.accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput>
+}
+
+export type accountUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  tenant?: Prisma.tenantUpdateOneRequiredWithoutAccountNestedInput
+  journal_line?: Prisma.journal_lineUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+}
+
+export type accountUncheckedUpdateWithoutSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  tenant_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  journal_line?: Prisma.journal_lineUncheckedUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+}
+
 export type accountCreateManyTenantInput = {
   id?: bigint | number
   code: string
@@ -573,6 +739,8 @@ export type accountUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   journal_line?: Prisma.journal_lineUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountUncheckedUpdateWithoutTenantInput = {
@@ -581,6 +749,8 @@ export type accountUncheckedUpdateWithoutTenantInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   journal_line?: Prisma.journal_lineUncheckedUpdateManyWithoutAccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_expense_account_idToaccountNestedInput
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutAccount_supplier_invoice_tenant_id_payable_account_idToaccountNestedInput
 }
 
 export type accountUncheckedUpdateManyWithoutTenantInput = {
@@ -597,10 +767,14 @@ export type accountUncheckedUpdateManyWithoutTenantInput = {
 
 export type AccountCountOutputType = {
   journal_line: number
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount: number
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount: number
 }
 
 export type AccountCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   journal_line?: boolean | AccountCountOutputTypeCountJournal_lineArgs
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: boolean | AccountCountOutputTypeCountSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: boolean | AccountCountOutputTypeCountSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs
 }
 
 /**
@@ -620,6 +794,20 @@ export type AccountCountOutputTypeCountJournal_lineArgs<ExtArgs extends runtime.
   where?: Prisma.journal_lineWhereInput
 }
 
+/**
+ * AccountCountOutputType without action
+ */
+export type AccountCountOutputTypeCountSupplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.supplier_invoiceWhereInput
+}
+
+/**
+ * AccountCountOutputType without action
+ */
+export type AccountCountOutputTypeCountSupplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.supplier_invoiceWhereInput
+}
+
 
 export type accountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -629,6 +817,8 @@ export type accountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   type?: boolean
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
   journal_line?: boolean | Prisma.account$journal_lineArgs<ExtArgs>
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: boolean | Prisma.account$supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs>
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: boolean | Prisma.account$supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["account"]>
 
@@ -662,6 +852,8 @@ export type accountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type accountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
   journal_line?: boolean | Prisma.account$journal_lineArgs<ExtArgs>
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount?: boolean | Prisma.account$supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs>
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount?: boolean | Prisma.account$supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs>
   _count?: boolean | Prisma.AccountCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type accountIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -676,6 +868,8 @@ export type $accountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     tenant: Prisma.$tenantPayload<ExtArgs>
     journal_line: Prisma.$journal_linePayload<ExtArgs>[]
+    supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount: Prisma.$supplier_invoicePayload<ExtArgs>[]
+    supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount: Prisma.$supplier_invoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -1079,6 +1273,8 @@ export interface Prisma__accountClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.tenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenantDefaultArgs<ExtArgs>>): Prisma.Prisma__tenantClient<runtime.Types.Result.GetResult<Prisma.$tenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   journal_line<T extends Prisma.account$journal_lineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.account$journal_lineArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_linePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount<T extends Prisma.account$supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.account$supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$supplier_invoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount<T extends Prisma.account$supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.account$supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$supplier_invoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1535,6 +1731,54 @@ export type account$journal_lineArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.Journal_lineScalarFieldEnum | Prisma.Journal_lineScalarFieldEnum[]
+}
+
+/**
+ * account.supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccount
+ */
+export type account$supplier_invoice_supplier_invoice_tenant_id_expense_account_idToaccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the supplier_invoice
+   */
+  select?: Prisma.supplier_invoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the supplier_invoice
+   */
+  omit?: Prisma.supplier_invoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.supplier_invoiceInclude<ExtArgs> | null
+  where?: Prisma.supplier_invoiceWhereInput
+  orderBy?: Prisma.supplier_invoiceOrderByWithRelationInput | Prisma.supplier_invoiceOrderByWithRelationInput[]
+  cursor?: Prisma.supplier_invoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Supplier_invoiceScalarFieldEnum | Prisma.Supplier_invoiceScalarFieldEnum[]
+}
+
+/**
+ * account.supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccount
+ */
+export type account$supplier_invoice_supplier_invoice_tenant_id_payable_account_idToaccountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the supplier_invoice
+   */
+  select?: Prisma.supplier_invoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the supplier_invoice
+   */
+  omit?: Prisma.supplier_invoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.supplier_invoiceInclude<ExtArgs> | null
+  where?: Prisma.supplier_invoiceWhereInput
+  orderBy?: Prisma.supplier_invoiceOrderByWithRelationInput | Prisma.supplier_invoiceOrderByWithRelationInput[]
+  cursor?: Prisma.supplier_invoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Supplier_invoiceScalarFieldEnum | Prisma.Supplier_invoiceScalarFieldEnum[]
 }
 
 /**

@@ -223,6 +223,7 @@ export type app_userWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
   audit_log?: Prisma.Audit_logListRelationFilter
   journal_entry?: Prisma.Journal_entryListRelationFilter
+  supplier_invoice?: Prisma.Supplier_invoiceListRelationFilter
   user_role?: Prisma.User_roleListRelationFilter
   user_session?: Prisma.User_sessionListRelationFilter
 }
@@ -236,6 +237,7 @@ export type app_userOrderByWithRelationInput = {
   tenant?: Prisma.tenantOrderByWithRelationInput
   audit_log?: Prisma.audit_logOrderByRelationAggregateInput
   journal_entry?: Prisma.journal_entryOrderByRelationAggregateInput
+  supplier_invoice?: Prisma.supplier_invoiceOrderByRelationAggregateInput
   user_role?: Prisma.user_roleOrderByRelationAggregateInput
   user_session?: Prisma.user_sessionOrderByRelationAggregateInput
 }
@@ -253,6 +255,7 @@ export type app_userWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.tenantWhereInput>
   audit_log?: Prisma.Audit_logListRelationFilter
   journal_entry?: Prisma.Journal_entryListRelationFilter
+  supplier_invoice?: Prisma.Supplier_invoiceListRelationFilter
   user_role?: Prisma.User_roleListRelationFilter
   user_session?: Prisma.User_sessionListRelationFilter
 }, "id" | "tenant_id_id">
@@ -289,6 +292,7 @@ export type app_userCreateInput = {
   tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
 }
@@ -301,6 +305,7 @@ export type app_userUncheckedCreateInput = {
   is_active?: boolean
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
 }
@@ -313,6 +318,7 @@ export type app_userUpdateInput = {
   tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
 }
@@ -325,6 +331,7 @@ export type app_userUncheckedUpdateInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
@@ -515,6 +522,20 @@ export type app_userUpdateOneRequiredWithoutUser_sessionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.app_userUpdateToOneWithWhereWithoutUser_sessionInput, Prisma.app_userUpdateWithoutUser_sessionInput>, Prisma.app_userUncheckedUpdateWithoutUser_sessionInput>
 }
 
+export type app_userCreateNestedOneWithoutSupplier_invoiceInput = {
+  create?: Prisma.XOR<Prisma.app_userCreateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedCreateWithoutSupplier_invoiceInput>
+  connectOrCreate?: Prisma.app_userCreateOrConnectWithoutSupplier_invoiceInput
+  connect?: Prisma.app_userWhereUniqueInput
+}
+
+export type app_userUpdateOneRequiredWithoutSupplier_invoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.app_userCreateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedCreateWithoutSupplier_invoiceInput>
+  connectOrCreate?: Prisma.app_userCreateOrConnectWithoutSupplier_invoiceInput
+  upsert?: Prisma.app_userUpsertWithoutSupplier_invoiceInput
+  connect?: Prisma.app_userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.app_userUpdateToOneWithWhereWithoutSupplier_invoiceInput, Prisma.app_userUpdateWithoutSupplier_invoiceInput>, Prisma.app_userUncheckedUpdateWithoutSupplier_invoiceInput>
+}
+
 export type app_userCreateWithoutAudit_logInput = {
   id?: bigint | number
   email: string
@@ -522,6 +543,7 @@ export type app_userCreateWithoutAudit_logInput = {
   is_active?: boolean
   tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
   journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
 }
@@ -533,6 +555,7 @@ export type app_userUncheckedCreateWithoutAudit_logInput = {
   password_hash: string
   is_active?: boolean
   journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
 }
@@ -560,6 +583,7 @@ export type app_userUpdateWithoutAudit_logInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
 }
@@ -571,6 +595,7 @@ export type app_userUncheckedUpdateWithoutAudit_logInput = {
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
@@ -582,6 +607,7 @@ export type app_userCreateWithoutJournal_entryInput = {
   is_active?: boolean
   tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
 }
@@ -593,6 +619,7 @@ export type app_userUncheckedCreateWithoutJournal_entryInput = {
   password_hash: string
   is_active?: boolean
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
 }
@@ -620,6 +647,7 @@ export type app_userUpdateWithoutJournal_entryInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
 }
@@ -631,6 +659,7 @@ export type app_userUncheckedUpdateWithoutJournal_entryInput = {
   password_hash?: Prisma.StringFieldUpdateOperationsInput | string
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
@@ -642,6 +671,7 @@ export type app_userCreateWithoutTenantInput = {
   is_active?: boolean
   audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
 }
@@ -653,6 +683,7 @@ export type app_userUncheckedCreateWithoutTenantInput = {
   is_active?: boolean
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
 }
@@ -702,6 +733,7 @@ export type app_userCreateWithoutUser_roleInput = {
   tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
 }
 
@@ -713,6 +745,7 @@ export type app_userUncheckedCreateWithoutUser_roleInput = {
   is_active?: boolean
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
 }
 
@@ -740,6 +773,7 @@ export type app_userUpdateWithoutUser_roleInput = {
   tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
 }
 
@@ -751,6 +785,7 @@ export type app_userUncheckedUpdateWithoutUser_roleInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
 
@@ -762,6 +797,7 @@ export type app_userCreateWithoutUser_sessionInput = {
   tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
   audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
 }
 
@@ -773,6 +809,7 @@ export type app_userUncheckedCreateWithoutUser_sessionInput = {
   is_active?: boolean
   audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
   journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedCreateNestedManyWithoutApp_userInput
   user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
 }
 
@@ -800,6 +837,7 @@ export type app_userUpdateWithoutUser_sessionInput = {
   tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
   audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
 }
 
@@ -811,7 +849,72 @@ export type app_userUncheckedUpdateWithoutUser_sessionInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
+}
+
+export type app_userCreateWithoutSupplier_invoiceInput = {
+  id?: bigint | number
+  email: string
+  password_hash: string
+  is_active?: boolean
+  tenant: Prisma.tenantCreateNestedOneWithoutApp_userInput
+  audit_log?: Prisma.audit_logCreateNestedManyWithoutApp_userInput
+  journal_entry?: Prisma.journal_entryCreateNestedManyWithoutApp_userInput
+  user_role?: Prisma.user_roleCreateNestedManyWithoutApp_userInput
+  user_session?: Prisma.user_sessionCreateNestedManyWithoutApp_userInput
+}
+
+export type app_userUncheckedCreateWithoutSupplier_invoiceInput = {
+  id?: bigint | number
+  tenant_id: bigint | number
+  email: string
+  password_hash: string
+  is_active?: boolean
+  audit_log?: Prisma.audit_logUncheckedCreateNestedManyWithoutApp_userInput
+  journal_entry?: Prisma.journal_entryUncheckedCreateNestedManyWithoutApp_userInput
+  user_role?: Prisma.user_roleUncheckedCreateNestedManyWithoutApp_userInput
+  user_session?: Prisma.user_sessionUncheckedCreateNestedManyWithoutApp_userInput
+}
+
+export type app_userCreateOrConnectWithoutSupplier_invoiceInput = {
+  where: Prisma.app_userWhereUniqueInput
+  create: Prisma.XOR<Prisma.app_userCreateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedCreateWithoutSupplier_invoiceInput>
+}
+
+export type app_userUpsertWithoutSupplier_invoiceInput = {
+  update: Prisma.XOR<Prisma.app_userUpdateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedUpdateWithoutSupplier_invoiceInput>
+  create: Prisma.XOR<Prisma.app_userCreateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedCreateWithoutSupplier_invoiceInput>
+  where?: Prisma.app_userWhereInput
+}
+
+export type app_userUpdateToOneWithWhereWithoutSupplier_invoiceInput = {
+  where?: Prisma.app_userWhereInput
+  data: Prisma.XOR<Prisma.app_userUpdateWithoutSupplier_invoiceInput, Prisma.app_userUncheckedUpdateWithoutSupplier_invoiceInput>
+}
+
+export type app_userUpdateWithoutSupplier_invoiceInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  tenant?: Prisma.tenantUpdateOneRequiredWithoutApp_userNestedInput
+  audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
+  journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
+  user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
+}
+
+export type app_userUncheckedUpdateWithoutSupplier_invoiceInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  tenant_id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
+  journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
+  user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
 
 export type app_userCreateManyTenantInput = {
@@ -828,6 +931,7 @@ export type app_userUpdateWithoutTenantInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUpdateManyWithoutApp_userNestedInput
 }
@@ -839,6 +943,7 @@ export type app_userUncheckedUpdateWithoutTenantInput = {
   is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   audit_log?: Prisma.audit_logUncheckedUpdateManyWithoutApp_userNestedInput
   journal_entry?: Prisma.journal_entryUncheckedUpdateManyWithoutApp_userNestedInput
+  supplier_invoice?: Prisma.supplier_invoiceUncheckedUpdateManyWithoutApp_userNestedInput
   user_role?: Prisma.user_roleUncheckedUpdateManyWithoutApp_userNestedInput
   user_session?: Prisma.user_sessionUncheckedUpdateManyWithoutApp_userNestedInput
 }
@@ -858,6 +963,7 @@ export type app_userUncheckedUpdateManyWithoutTenantInput = {
 export type App_userCountOutputType = {
   audit_log: number
   journal_entry: number
+  supplier_invoice: number
   user_role: number
   user_session: number
 }
@@ -865,6 +971,7 @@ export type App_userCountOutputType = {
 export type App_userCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   audit_log?: boolean | App_userCountOutputTypeCountAudit_logArgs
   journal_entry?: boolean | App_userCountOutputTypeCountJournal_entryArgs
+  supplier_invoice?: boolean | App_userCountOutputTypeCountSupplier_invoiceArgs
   user_role?: boolean | App_userCountOutputTypeCountUser_roleArgs
   user_session?: boolean | App_userCountOutputTypeCountUser_sessionArgs
 }
@@ -896,6 +1003,13 @@ export type App_userCountOutputTypeCountJournal_entryArgs<ExtArgs extends runtim
 /**
  * App_userCountOutputType without action
  */
+export type App_userCountOutputTypeCountSupplier_invoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.supplier_invoiceWhereInput
+}
+
+/**
+ * App_userCountOutputType without action
+ */
 export type App_userCountOutputTypeCountUser_roleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.user_roleWhereInput
 }
@@ -917,6 +1031,7 @@ export type app_userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
   audit_log?: boolean | Prisma.app_user$audit_logArgs<ExtArgs>
   journal_entry?: boolean | Prisma.app_user$journal_entryArgs<ExtArgs>
+  supplier_invoice?: boolean | Prisma.app_user$supplier_invoiceArgs<ExtArgs>
   user_role?: boolean | Prisma.app_user$user_roleArgs<ExtArgs>
   user_session?: boolean | Prisma.app_user$user_sessionArgs<ExtArgs>
   _count?: boolean | Prisma.App_userCountOutputTypeDefaultArgs<ExtArgs>
@@ -953,6 +1068,7 @@ export type app_userInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   tenant?: boolean | Prisma.tenantDefaultArgs<ExtArgs>
   audit_log?: boolean | Prisma.app_user$audit_logArgs<ExtArgs>
   journal_entry?: boolean | Prisma.app_user$journal_entryArgs<ExtArgs>
+  supplier_invoice?: boolean | Prisma.app_user$supplier_invoiceArgs<ExtArgs>
   user_role?: boolean | Prisma.app_user$user_roleArgs<ExtArgs>
   user_session?: boolean | Prisma.app_user$user_sessionArgs<ExtArgs>
   _count?: boolean | Prisma.App_userCountOutputTypeDefaultArgs<ExtArgs>
@@ -970,6 +1086,7 @@ export type $app_userPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     tenant: Prisma.$tenantPayload<ExtArgs>
     audit_log: Prisma.$audit_logPayload<ExtArgs>[]
     journal_entry: Prisma.$journal_entryPayload<ExtArgs>[]
+    supplier_invoice: Prisma.$supplier_invoicePayload<ExtArgs>[]
     user_role: Prisma.$user_rolePayload<ExtArgs>[]
     user_session: Prisma.$user_sessionPayload<ExtArgs>[]
   }
@@ -1376,6 +1493,7 @@ export interface Prisma__app_userClient<T, Null = never, ExtArgs extends runtime
   tenant<T extends Prisma.tenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tenantDefaultArgs<ExtArgs>>): Prisma.Prisma__tenantClient<runtime.Types.Result.GetResult<Prisma.$tenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   audit_log<T extends Prisma.app_user$audit_logArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.app_user$audit_logArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$audit_logPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journal_entry<T extends Prisma.app_user$journal_entryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.app_user$journal_entryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_entryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  supplier_invoice<T extends Prisma.app_user$supplier_invoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.app_user$supplier_invoiceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$supplier_invoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user_role<T extends Prisma.app_user$user_roleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.app_user$user_roleArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_rolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user_session<T extends Prisma.app_user$user_sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.app_user$user_sessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_sessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1858,6 +1976,30 @@ export type app_user$journal_entryArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.Journal_entryScalarFieldEnum | Prisma.Journal_entryScalarFieldEnum[]
+}
+
+/**
+ * app_user.supplier_invoice
+ */
+export type app_user$supplier_invoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the supplier_invoice
+   */
+  select?: Prisma.supplier_invoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the supplier_invoice
+   */
+  omit?: Prisma.supplier_invoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.supplier_invoiceInclude<ExtArgs> | null
+  where?: Prisma.supplier_invoiceWhereInput
+  orderBy?: Prisma.supplier_invoiceOrderByWithRelationInput | Prisma.supplier_invoiceOrderByWithRelationInput[]
+  cursor?: Prisma.supplier_invoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Supplier_invoiceScalarFieldEnum | Prisma.Supplier_invoiceScalarFieldEnum[]
 }
 
 /**

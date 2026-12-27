@@ -49,7 +49,7 @@ export class AuthService {
             })),
           });
           await tx.user_role.create({
-            data: { tenant_id, user_id: user.id, role_id: role.id },
+            data: { tenant_id, user_id: user.id, role_id: role.id, approval_limit: 100000 },
           });
 
           return {

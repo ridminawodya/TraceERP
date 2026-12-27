@@ -64,7 +64,8 @@ export const ModelName = {
   supplier: 'supplier',
   tenant: 'tenant',
   user_role: 'user_role',
-  user_session: 'user_session'
+  user_session: 'user_session',
+  supplier_invoice: 'supplier_invoice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -232,6 +233,26 @@ export const User_sessionScalarFieldEnum = {
 } as const
 
 export type User_sessionScalarFieldEnum = (typeof User_sessionScalarFieldEnum)[keyof typeof User_sessionScalarFieldEnum]
+
+
+export const Supplier_invoiceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  supplier_id: 'supplier_id',
+  invoice_no: 'invoice_no',
+  amount: 'amount',
+  expense_account_id: 'expense_account_id',
+  payable_account_id: 'payable_account_id',
+  status: 'status',
+  created_by: 'created_by',
+  created_at: 'created_at',
+  approved_by: 'approved_by',
+  approved_at: 'approved_at',
+  paid_by: 'paid_by',
+  paid_at: 'paid_at'
+} as const
+
+export type Supplier_invoiceScalarFieldEnum = (typeof Supplier_invoiceScalarFieldEnum)[keyof typeof Supplier_invoiceScalarFieldEnum]
 
 
 export const SortOrder = {
