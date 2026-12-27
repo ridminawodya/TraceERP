@@ -7,7 +7,7 @@
 .blip.picked { outline: 3px solid white; transform: scale(1.5); }
 .flag { display: grid; width: 100%; text-align: left; margin-top: 8px; background: transparent; border-color: var(--rule); border-left-width: 4px; }
 .flag:hover { background: #1c2844; }
-.flag b { text-transform: capitalize; }
+.flag b::first-letter { text-transform: uppercase; }
 .flag.high { border-left-color: #f87171; }
 .flag.medium { border-left-color: #fbbf24; }
 .flag.low { border-left-color: #60a5fa; }
