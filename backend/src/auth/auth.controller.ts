@@ -12,7 +12,9 @@ import { AuthGuard } from './auth.guard';
 import type { AuthRequest } from './auth.guard';
 import { AuthService } from './auth.service';
 import { LoginDto } from './login.dto';
+import { RateLimit } from './rate-limit.guard';
 import { RegisterDto } from './register.dto';
+import { RegistrationGuard } from './registration.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -22,12 +24,14 @@ export class AuthController {
   ) {}
 
   @Post('register')
+  @UseGuards(RateLimit(5, 60 * 60 * 1000), RegistrationGuard)
   register(@Body() dto: RegisterDto) {
     return this.auth.register(dto);
   }
 
   @Post('login')
   @HttpCode(200)
+  @UseGuards(RateLimit(10, 60 * 1000))
   login(@Body() dto: LoginDto) {
     return this.auth.login(dto);
   }
