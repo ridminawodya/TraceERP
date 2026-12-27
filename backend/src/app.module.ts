@@ -19,10 +19,12 @@ import { UsersController } from './users/users.controller';
 
 import { WorkflowController } from './workflow/workflow.controller';
 
+import { FraudController } from './fraud/fraud.controller';
+
 @Module({
   controllers: [
     AppController, AuthController, AccountsController, UsersController, RolesController,
-    LedgerController, TraceController, DraftsController, PeriodsController, PayablesController, ReportsController, SimulatorController, WorkflowController,
+    LedgerController, TraceController, DraftsController, PeriodsController, PayablesController, ReportsController, SimulatorController, WorkflowController, FraudController,
   ],
   providers: [AppService, PrismaService, AuthService, AuthGuard, PermissionGuard],
 })

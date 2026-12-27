@@ -3,6 +3,7 @@ import type { SyntheticEvent } from 'react';
 import Accounts from './Accounts';
 import AuditLog from './AuditLog';
 import { api } from './api';
+import FraudRadar from './FraudRadar';
 import Journals from './Journals';
 import Landing from './Landing';
 import Overview from './Overview';
@@ -70,7 +71,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
     ...(permissions.includes('period.close') ? ['Periods'] : []),
     ...(permissions.includes('user.manage') ? ['Users', 'Simulator'] : []),
     ...(permissions.includes('workflow.manage') ? ['Workflow'] : []),
-    ...(permissions.includes('audit.view') ? ['Audit log'] : []),
+    ...(permissions.includes('audit.view') ? ['Fraud radar', 'Audit log'] : []),
   ];
   const [tab, setTab] = useState(tabs[0]);
 
@@ -110,6 +111,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
       {tab === 'Audit log' && <AuditLog token={token} />}
       {tab === 'Simulator' && <Simulator token={token} email={email} />}
       {tab === 'Workflow' && <Workflow token={token} />}
+      {tab === 'Fraud radar' && <FraudRadar token={token} />}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}

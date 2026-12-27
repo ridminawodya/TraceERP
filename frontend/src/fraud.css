@@ -1,0 +1,15 @@
+.radar { position: relative; width: min(340px, 100%); aspect-ratio: 1; margin: 16px auto 24px; border-radius: 50%; border: 1px solid var(--green); background: repeating-radial-gradient(circle, transparent 0 15%, #34d39933 15.4% 15.8%), #0b1324; overflow: hidden; }
+.radar::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #34d39966, transparent 70deg); animation: sweep 4s linear infinite; }
+.blip { position: absolute; z-index: 1; width: 12px; height: 12px; margin: -6px; border-radius: 50%; animation: blink 2s ease infinite; }
+.blip.high { background: #f87171; box-shadow: 0 0 12px #f87171; }
+.blip.medium { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+.blip.low { background: #60a5fa; }
+.blip.picked { outline: 3px solid white; transform: scale(1.5); }
+.flag { display: grid; width: 100%; text-align: left; margin-top: 8px; background: transparent; border-color: var(--rule); border-left-width: 4px; }
+.flag:hover { background: #1c2844; }
+.flag b { text-transform: capitalize; }
+.flag.high { border-left-color: #f87171; }
+.flag.medium { border-left-color: #fbbf24; }
+.flag.low { border-left-color: #60a5fa; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: .45; } }
