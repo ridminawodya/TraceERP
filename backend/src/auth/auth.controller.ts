@@ -7,6 +7,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 import { AuthGuard } from './auth.guard';
 import type { AuthRequest } from './auth.guard';
 import { AuthService } from './auth.service';
@@ -15,7 +16,10 @@ import { RegisterDto } from './register.dto';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly prisma: PrismaService,
+  ) {}
 
   @Post('register')
   register(@Body() dto: RegisterDto) {
@@ -30,9 +34,22 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(AuthGuard)
-  me(@Req() request: AuthRequest) {
+  async me(@Req() request: AuthRequest) {
     const { userId, tenantId, email } = request.auth;
-    return { userId: userId.toString(), tenantId: tenantId.toString(), email };
+    const grants = await this.prisma.role_permission.findMany({
+      where: {
+        role: {
+          tenant_id: tenantId,
+          user_role: { some: { user_id: userId, branch_id: null } },
+        },
+      },
+    });
+    return {
+      userId: userId.toString(),
+      tenantId: tenantId.toString(),
+      email,
+      permissions: [...new Set(grants.map((g) => g.permission_code))],
+    };
   }
 
   @Post('logout')

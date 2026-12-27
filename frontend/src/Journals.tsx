@@ -7,9 +7,13 @@ type Draft = { id: string; date: string; memo: string; amount: string; createdBy
 
 export default function Journals({
   token,
+  canCreate,
+  canPost,
   onPosted,
 }: {
   token: string;
+  canCreate: boolean;
+  canPost: boolean;
   onPosted: () => void;
 }) {
   const [accounts, setAccounts] = useState<Account[]>([]);
@@ -23,19 +27,21 @@ export default function Journals({
   const [amount, setAmount] = useState('');
   const [message, setMessage] = useState('');
 
-  // Users without the permission simply get an empty list
   const loadDrafts = useCallback(() => {
+    if (!canPost) return;
     api<Draft[]>('/ledger/journals/drafts', token)
       .then(setDrafts)
-      .catch(() => setDrafts([]));
-  }, [token]);
+      .catch((e: Error) => setMessage(e.message));
+  }, [token, canPost]);
 
   useEffect(() => {
-    api<Account[]>('/accounts', token)
-      .then(setAccounts)
-      .catch(() => setAccounts([]));
+    if (canCreate) {
+      api<Account[]>('/ledger/accounts', token)
+        .then(setAccounts)
+        .catch((e: Error) => setMessage(e.message));
+    }
     loadDrafts();
-  }, [token, loadDrafts]);
+  }, [token, canCreate, loadDrafts]);
 
   async function create(event: SyntheticEvent) {
     event.preventDefault();
@@ -78,29 +84,33 @@ export default function Journals({
 
   return (
     <>
-      <section className="card">
-        <h2>New journal</h2>
-        <form className="row" onSubmit={create}>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
-          <input placeholder="Description" value={memo} maxLength={200}
-            onChange={(e) => setMemo(e.target.value)} required />
-          <select value={debitId} onChange={(e) => setDebitId(e.target.value)} required>
-            <option value="">Debit account</option>
-            {options}
-          </select>
-          <select value={creditId} onChange={(e) => setCreditId(e.target.value)} required>
-            <option value="">Credit account</option>
-            {options}
-          </select>
-          <input placeholder="Amount" inputMode="decimal" value={amount}
-            pattern="\d{1,13}(\.\d{1,2})?"
-            onChange={(e) => setAmount(e.target.value)} required />
-          <button>Save draft</button>
-        </form>
-        {message && <p>{message}</p>}
-      </section>
+      {message && <p className="card">{message}</p>}
 
-      {drafts.length > 0 && (
+      {canCreate && (
+        <section className="card">
+          <h2>New journal</h2>
+          <form className="row" onSubmit={create}>
+            <input type="date" value={date}
+              onChange={(e) => setDate(e.target.value)} required />
+            <input placeholder="Description" value={memo} maxLength={200}
+              onChange={(e) => setMemo(e.target.value)} required />
+            <select value={debitId} onChange={(e) => setDebitId(e.target.value)} required>
+              <option value="">Debit account</option>
+              {options}
+            </select>
+            <select value={creditId} onChange={(e) => setCreditId(e.target.value)} required>
+              <option value="">Credit account</option>
+              {options}
+            </select>
+            <input placeholder="Amount" inputMode="decimal" value={amount}
+              pattern="\d{1,13}(\.\d{1,2})?"
+              onChange={(e) => setAmount(e.target.value)} required />
+            <button>Save draft</button>
+          </form>
+        </section>
+      )}
+
+      {canPost && drafts.length > 0 && (
         <section className="card">
           <h2>Waiting for approval</h2>
           <table>

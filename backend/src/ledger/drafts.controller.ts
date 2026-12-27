@@ -9,6 +9,20 @@ import { PrismaService } from '../prisma/prisma.service';
 export class DraftsController {
   constructor(private readonly prisma: PrismaService) {}
 
+  @Get('accounts')
+  @RequirePermission('journal.create')
+  async accounts(@Req() { auth }: AuthRequest) {
+    const accounts = await this.prisma.account.findMany({
+      where: { tenant_id: auth.tenantId },
+      orderBy: { code: 'asc' },
+    });
+    return accounts.map((a) => ({
+      id: a.id.toString(),
+      code: a.code,
+      name: a.name,
+    }));
+  }
+
   @Get('journals/drafts')
   @RequirePermission('journal.post')
   async drafts(@Req() { auth }: AuthRequest) {
