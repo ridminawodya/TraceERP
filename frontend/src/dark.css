@@ -38,3 +38,5 @@ th, td { border-color: var(--rule); }
 
 :root { background: var(--paper); }
 body { display: flow-root; }
+
+.drawer h2 { margin-top: 20px; }
