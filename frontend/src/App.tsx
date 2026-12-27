@@ -3,41 +3,47 @@ import type { SyntheticEvent } from 'react';
 import Accounts from './Accounts';
 import { api } from './api';
 import Journals from './Journals';
+import Landing from './Landing';
 import Periods from './Periods';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
+import './theme.css';
+
+const FONTS =
+  'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap';
 
 type Session = { token: string; email: string; permissions: string[] };
 
-function Login({ onLogin }: { onLogin: (session: Session) => void }) {
+function Login({ onLogin, onBack }: { onLogin: (s: Session) => void; onBack: () => void }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
   async function submit(event: SyntheticEvent) {
     event.preventDefault();
     setError('');
+    setBusy(true);
     try {
-      const { token } = await api<{ token: string }>('/auth/login', undefined, {
-        email,
-        password,
-      });
+      const { token } = await api<{ token: string }>('/auth/login', undefined, { email, password });
       const me = await api<{ email: string; permissions: string[] }>('/auth/me', token);
       onLogin({ token, email: me.email, permissions: me.permissions });
     } catch (e) {
       setError((e as Error).message);
+      setBusy(false);
     }
   }
 
   return (
     <form className="card login" onSubmit={submit}>
-      <h1>TraceERP</h1>
+      <h1>Sign in to TraceERP</h1>
       <input type="email" placeholder="Email" value={email}
         onChange={(e) => setEmail(e.target.value)} required />
       <input type="password" placeholder="Password" value={password}
         onChange={(e) => setPassword(e.target.value)} required />
-      <button>Sign in</button>
+      <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       {error && <p className="error">{error}</p>}
+      <button type="button" className="link back" onClick={onBack}>Back to introduction</button>
     </form>
   );
 }
@@ -72,8 +78,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
 
       <nav className="row tabs">
         {tabs.map((name) => (
-          <button key={name} className={name === tab ? '' : 'inactive'}
-            onClick={() => setTab(name)}>
+          <button key={name} className={name === tab ? '' : 'inactive'} onClick={() => setTab(name)}>
             {name}
           </button>
         ))}
@@ -95,9 +100,20 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
 }
 
 export default function App() {
-  // Kept in memory only, so refreshing the page signs you out
   const [session, setSession] = useState<Session | null>(null);
-  return session
-    ? <Dashboard session={session} onLogout={() => setSession(null)} />
-    : <Login onLogin={setSession} />;
+  const [showLogin, setShowLogin] = useState(false);
+
+  return (
+    <>
+      <link rel="stylesheet" href={FONTS} precedence="default" />
+      {session ? (
+        <Dashboard session={session}
+          onLogout={() => { setSession(null); setShowLogin(false); }} />
+      ) : showLogin ? (
+        <Login onLogin={setSession} onBack={() => setShowLogin(false)} />
+      ) : (
+        <Landing onSignIn={() => setShowLogin(true)} />
+      )}
+    </>
+  );
 }
