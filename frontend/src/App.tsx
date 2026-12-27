@@ -5,6 +5,7 @@ import { api } from './api';
 import Journals from './Journals';
 import Landing from './Landing';
 import Overview from './Overview';
+import Payables from './Payables';
 import Periods from './Periods';
 import TrialBalance from './TrialBalance';
 import Users from './Users';
@@ -59,6 +60,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
   const tabs = [
     ...(canPost ? ['Overview'] : []),
     ...(canCreate || canPost ? ['Journals'] : []),
+    ...(permissions.includes('invoice.view') ? ['Payables'] : []),
     ...(permissions.includes('account.manage') ? ['Accounts'] : []),
     ...(permissions.includes('period.close') ? ['Periods'] : []),
     ...(permissions.includes('user.manage') ? ['Users'] : []),
@@ -96,6 +98,7 @@ function Dashboard({ session, onLogout }: { session: Session; onLogout: () => vo
           {canPost && <TrialBalance token={token} version={version} />}
         </>
       )}
+      {tab === 'Payables' && <Payables token={token} email={email} permissions={permissions} />}
       {tab === 'Accounts' && <Accounts token={token} />}
       {tab === 'Periods' && <Periods token={token} />}
       {tab === 'Users' && <Users token={token} email={email} />}
