@@ -3,6 +3,7 @@ import type { SyntheticEvent } from 'react';
 import Accounts from './Accounts';
 import AuditLog from './AuditLog';
 import { api } from './api';
+import Effects from './Effects';
 import FraudRadar from './FraudRadar';
 import Journals from './Journals';
 import Landing from './Landing';
@@ -128,6 +129,7 @@ export default function App() {
   return (
     <>
       <link rel="stylesheet" href={FONTS} precedence="default" />
+      <Effects />
       {session ? (
         <Dashboard session={session}
           onLogout={() => { setSession(null); setShowLogin(false); }} />

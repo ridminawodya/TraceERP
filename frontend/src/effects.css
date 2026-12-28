@@ -1,0 +1,8 @@
+.fx-canvas { position: fixed; inset: 0; pointer-events: none; opacity: .3; z-index: 40; mix-blend-mode: screen; }
+.fx-progress { position: fixed; left: 0; bottom: 0; width: 100%; height: 3px; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #6d8cff, #34d399); z-index: 41; }
+.card, .lp-panel { position: relative; }
+.card::after, .lp-panel::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), #6d8cff26, transparent 70%); }
+.card:hover::after, .lp-panel:hover::after { opacity: 1; }
+.lp-hero .lp-panel { transition: transform .15s ease-out; }
+.ripple { position: fixed; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 2px solid #34d399; pointer-events: none; z-index: 60; animation: ripple .6s ease-out forwards; }
+@keyframes ripple { to { transform: scale(7); opacity: 0; } }
